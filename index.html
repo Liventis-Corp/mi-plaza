@@ -36,7 +36,7 @@ input,select,textarea{background:var(--paper);border:2px solid var(--line);borde
 header{background:var(--blueBg);color:var(--hd);padding:22px 0 0}
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
 .top h1{font-size:clamp(30px,4.5vw,46px);margin:0}.top p{margin:2px 0 0;color:var(--hdSoft)}
-.cd{background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.18));border-radius:16px;padding:10px 16px;display:flex;gap:14px;align-items:center}
+.cd{flex-wrap:wrap;background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.18));border-radius:16px;padding:10px 16px;display:flex;gap:14px;align-items:center}
 .cd b{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;font-size:34px;color:var(--blue);line-height:1}.cd input{width:auto;background:var(--paper);color:var(--ink);border-color:var(--line);padding:6px 8px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 nav a{color:var(--hdSoft);text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;min-height:44px}
@@ -45,9 +45,9 @@ nav a.on{background:var(--bg);color:var(--ink)}
 <header><div class="wrap">
  <div class="top">
   <div><h1>Mi plaza</h1><p>Oposiciones de Educación Infantil · Andalucía</p></div>
-  <div class="cd"><div><b id="dias">—</b><div style="font-size:13px">días al examen</div></div><label style="font-size:13px">Fecha del examen<br><input type="date" id="fecha"></label><div><b id="racha">0</b><div style="font-size:13px">días seguidos</div></div></div>
+  <div class="cd"><div><b id="dias">—</b><div style="font-size:13px">días al examen</div></div><label style="font-size:13px">Fecha del examen<br><input type="date" id="fecha"></label><div><b id="racha">0</b><div style="font-size:13px">días seguidos</div></div><div><button id="crono" class="pri" style="min-width:150px">▶ Estudiar</button><div style="font-size:13px" id="cronoT">Hoy: 0 min</div></div></div>
  </div>
- <nav id="nav"><a href="#hoy">Hoy</a><a href="#temas">Temas</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a><a href="#simulacro">Simulacro</a><a href="#ley">Legislación</a><a href="#copia">Copia</a></nav>
+ <nav id="nav"><a href="#hoy">Hoy</a><a href="#temas">Temas</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a><a href="#simulacro">Simulacro</a><a href="#juegos">Juegos</a><a href="#logros">Logros</a><a href="#ley">Legislación</a><a href="#copia">Copia</a></nav>
 </div></header>
 
 <style>
@@ -71,6 +71,15 @@ main{padding:26px 0 60px}
 .opt.ok{border-color:var(--ok);background:light-dark(#e4f2e7,#2c4434)}.opt.ko{border-color:var(--coral);background:light-dark(#fbe7e3,#4a2c2a)}
 table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .clock{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,8vw,64px);color:var(--blue);line-height:1}
+.mascota{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.statg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.statg div{background:var(--bg);border-radius:14px;padding:10px 12px}.statg b{display:block;font-size:26px;color:var(--blue);line-height:1.1}
+.medg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.med{border-radius:16px;padding:12px;text-align:center;background:var(--bg);border:2px dashed var(--line);opacity:.55}.med.on{opacity:1;border-style:solid}
+.med .ic{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#4a3540}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pair button{text-align:left;font-weight:600;color:var(--ink);border-color:var(--line);min-height:56px}
+.pair button.sel{border-color:var(--blue);background:light-dark(#fbe0e7,#4a2f39)}.pair button.ko{border-color:var(--coral)}.pair button.done{border-color:var(--ok);background:light-dark(#e4f2e7,#2c4434);opacity:.7}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+@media(max-width:600px){.mascota{grid-template-columns:80px minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700}}
 </style>
 <main class="wrap">
@@ -136,6 +145,19 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1p
 <section id="v-ley" class="hid">
  <div class="card"><h2>Chuleta de legislación</h2><p class="muted">Las normas que tienes que dominar, con lo esencial. Comprueba siempre la redacción vigente en el BOE o el BOJA.</p>
  <table class="stack"><thead><tr><th>Norma</th><th>Qué regula</th><th>Lo que no puede faltar</th></tr></thead><tbody id="leyBody"></tbody></table></div>
+</section>
+
+<section id="v-juegos" class="hid">
+ <div class="row" style="margin-bottom:12px"><label style="flex:1 1 220px">Bloque <select id="jgMazo"></select></label><button class="pri" id="jgParejas">Unir parejas</button><button id="jgReloj">Contrarreloj (60 s)</button></div>
+ <div class="card" id="jgBox"><h2>Juegos para memorizar</h2><p class="muted">Unir parejas: toca una pregunta y después su respuesta. Contrarreloj: todas las preguntas que puedas en un minuto. Cada acierto suma puntos.</p></div>
+</section>
+
+<section id="v-logros" class="hid">
+ <div class="grid">
+  <div class="card mascota"><div id="masc"></div><div><h2 id="nivelT">Nivel 1</h2><div class="bar" style="height:14px"><i id="nivelB"></i></div><p class="muted" id="nivelP"></p><p id="mascMsg" style="margin:0"></p></div></div>
+  <div class="card"><h3>Tus números</h3><div id="stats" class="statg"></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Medallas</h3><div id="medallas" class="medg"></div></div>
 </section>
 
 <section id="v-copia" class="hid">
@@ -246,7 +268,7 @@ const due=m=>S.cards.filter(c=>(m==='*'||c.m===m)&&c.due<=hoyStr());
 
 function cuenta(){$('fecha').value=S.fecha||'';if(S.fecha){const d=Math.ceil((new Date(S.fecha+'T00:00')-new Date(hoyStr()+'T00:00'))/864e5);$('dias').textContent=d>=0?d:'—'}else $('dias').textContent='—';$('racha').textContent=S.racha||0}
 $('fecha').onchange=e=>{S.fecha=e.target.value;save();cuenta()};
-function marcaEstudio(){const h=hoyStr();if(S.ultimo===h)return;S.racha=(S.ultimo===addDays(-1))?(S.racha||0)+1:1;S.ultimo=h;save();cuenta()}
+function marcaEstudio(){const h=hoyStr();if(S.ultimo===h)return;S.racha=(S.ultimo===addDays(-1))?(S.racha||0)+1:1;S.ultimo=h;S.maxRacha=Math.max(S.maxRacha||0,S.racha);save();cuenta();try{suma('dias',1,10)}catch(e){}}
 
 function pintaHoy(){
  const d=due('*').length,st=[0,1,2].map(k=>S.temas.filter(t=>t.est==k).length);
@@ -267,13 +289,13 @@ $('teEst').onchange=()=>{S.temas[temaAct].est=+$('teEst').value;if(S.temas[temaA
 $('teVolver').onclick=()=>{temaAct=-1;$('temaEd').classList.add('hid');$('temaLista').classList.remove('hid');pintaTemas()};
 $('teAdd').onclick=()=>{const m='Tema '+(temaAct+1);let n=0;$('teCards').value.split('\n').forEach(l=>{const p=l.split('::');if(p.length>=2&&p[0].trim()&&p.slice(1).join('::').trim()){S.cards.push({id:'u'+Date.now()+n,m,q:p[0].trim(),a:p.slice(1).join('::').trim(),ef:2.5,iv:0,due:hoyStr(),n:0});n++}});save();$('teMsg').textContent=n?`${n} tarjeta${n>1?'s':''} añadida${n>1?'s':''} al bloque ${m}.`:'Escribe cada tarjeta como pregunta :: respuesta.';if(n)$('teCards').value='';llenaMazos()};
 
-function llenaMazos(){const ms=mazosDe();const op=ms.map(m=>`<option value="${esc(m)}">${esc(m)} (${S.cards.filter(c=>c.m===m).length})</option>`).join('');$('rvMazo').innerHTML=`<option value="*">Todas las que tocan hoy</option>`+op;$('tsMazo').innerHTML=`<option value="*">Todas</option>`+op;$('adMazo').innerHTML=op;pintaLista()}
+function llenaMazos(){const ms=mazosDe();const op=ms.map(m=>`<option value="${esc(m)}">${esc(m)} (${S.cards.filter(c=>c.m===m).length})</option>`).join('');$('rvMazo').innerHTML=`<option value="*">Todas las que tocan hoy</option>`+op;$('tsMazo').innerHTML=`<option value="*">Todas</option>`+op;$('adMazo').innerHTML=op;$('jgMazo').innerHTML=`<option value="*">Todas</option>`+op;pintaLista()}
 let cola=[],actual=null,vista=false;
 function empezar(){cola=due($('rvMazo').value).sort(()=>Math.random()-.5);siguiente()}
 function siguiente(){actual=cola.shift();vista=false;if(!actual){$('rvCard').innerHTML='<div class="q">¡Repaso terminado!</div><p class="muted">Lo que no has acertado volverá pronto. Vuelve mañana.</p>';$('rvBtns').classList.add('hid');pintaHoy();return}
  $('rvCard').innerHTML=`<span class="chip">${esc(actual.m)}</span><div class="q">${esc(actual.q)}</div><div class="row" style="justify-content:center"><button class="pri" id="rvVer">Ver respuesta</button></div><p class="muted" style="margin:0">Quedan ${cola.length+1}</p>`;$('rvBtns').classList.add('hid');$('rvVer').onclick=ver}
 function ver(){vista=true;$('rvCard').innerHTML=`<span class="chip">${esc(actual.m)}</span><div class="q">${esc(actual.q)}</div><div class="a">${esc(actual.a)}</div>`;$('rvBtns').classList.remove('hid')}
-function califica(g){const c=actual;if(g===0){c.iv=0;c.n=0;c.ef=Math.max(1.3,c.ef-.2);c.due=hoyStr();cola.push(c)}else{if(g===1){c.iv=Math.max(1,Math.round((c.iv||1)*1.2));c.ef=Math.max(1.3,c.ef-.15)}else if(g===2){c.iv=c.n===0?1:c.n===1?3:Math.round(c.iv*c.ef)}else{c.iv=c.n===0?3:Math.round(Math.max(c.iv,2)*c.ef*1.3);c.ef+=.15}c.n++;c.due=addDays(c.iv)}save();marcaEstudio();siguiente()}
+function califica(g){const c=actual;if(g===0){c.iv=0;c.n=0;c.ef=Math.max(1.3,c.ef-.2);c.due=hoyStr();cola.push(c)}else{if(g===1){c.iv=Math.max(1,Math.round((c.iv||1)*1.2));c.ef=Math.max(1.3,c.ef-.15)}else if(g===2){c.iv=c.n===0?1:c.n===1?3:Math.round(c.iv*c.ef)}else{c.iv=c.n===0?3:Math.round(Math.max(c.iv,2)*c.ef*1.3);c.ef+=.15}c.n++;c.due=addDays(c.iv)}suma('cards',1,1);save();marcaEstudio();siguiente()}
 $('rvGo').onclick=empezar;document.querySelectorAll('#rvBtns button').forEach(b=>b.onclick=()=>califica(+b.dataset.g));
 document.addEventListener('keydown',e=>{if(location.hash!=='#tarjetas'||!actual||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(!vista&&(e.key===' '||e.key==='Enter')){e.preventDefault();ver()}else if(vista&&'1234'.includes(e.key))califica(+e.key-1)});
 $('adGo').onclick=()=>{const q=$('adQ').value.trim(),a=$('adA').value.trim();if(!q||!a)return;S.cards.push({id:'u'+Date.now(),m:$('adMazo').value||'Mis temas',q,a,ef:2.5,iv:0,due:hoyStr(),n:0});save();$('adQ').value='';$('adA').value='';llenaMazos()};
@@ -282,12 +304,12 @@ $('adMazo').onchange=pintaLista;
 
 let T=[],ti=0,ok=0;
 $('tsGo').onclick=()=>{const m=$('tsMazo').value;const pool=S.cards.filter(c=>m==='*'||c.m===m);if(pool.length<4){$('tsBox').innerHTML='<p>Necesitas al menos 4 tarjetas en este bloque para hacer un test.</p>';return}T=pool.sort(()=>Math.random()-.5).slice(0,10).map(c=>{const otras=pool.filter(o=>o.id!==c.id&&o.a!==c.a).sort(()=>Math.random()-.5).slice(0,3).map(o=>o.a);return{c,ops:[c.a,...otras].sort(()=>Math.random()-.5)}});ti=0;ok=0;pregunta()};
-function pregunta(){if(ti>=T.length){$('tsBox').innerHTML=`<h2>${ok} de ${T.length}</h2><p>${ok>=T.length*.8?'¡Muy bien! Esto ya lo tienes.':'Las que has fallado se han programado para repasar hoy.'}</p>`;pintaHoy();return}const p=T[ti];$('tsBox').innerHTML=`<p class="muted">Pregunta ${ti+1} de ${T.length}</p><h3>${esc(p.c.q)}</h3>`+p.ops.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('');$('tsBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const bien=p.ops[+b.dataset.k]===p.c.a;$('tsBox').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(p.ops[+x.dataset.k]===p.c.a)x.classList.add('ok')});if(bien)ok++;else{b.classList.add('ko');p.c.due=hoyStr();p.c.iv=0;save()}marcaEstudio();const n=document.createElement('button');n.className='pri';n.textContent=ti+1<T.length?'Siguiente':'Ver resultado';n.style.marginTop='10px';n.onclick=()=>{ti++;pregunta()};$('tsBox').appendChild(n)})}
+function pregunta(){if(ti>=T.length){suma('tests',1,5);$('tsBox').innerHTML=`<h2>${ok} de ${T.length}</h2><p>${ok>=T.length*.8?'¡Muy bien! Esto ya lo tienes.':'Las que has fallado se han programado para repasar hoy.'}</p>`;pintaHoy();return}const p=T[ti];$('tsBox').innerHTML=`<p class="muted">Pregunta ${ti+1} de ${T.length}</p><h3>${esc(p.c.q)}</h3>`+p.ops.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('');$('tsBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const bien=p.ops[+b.dataset.k]===p.c.a;$('tsBox').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(p.ops[+x.dataset.k]===p.c.a)x.classList.add('ok')});if(bien){ok++;suma('ok',1,2)}else{b.classList.add('ko');p.c.due=hoyStr();p.c.iv=0;save()}marcaEstudio();const n=document.createElement('button');n.className='pri';n.textContent=ti+1<T.length?'Siguiente':'Ver resultado';n.style.marginTop='10px';n.onclick=()=>{ti++;pregunta()};$('tsBox').appendChild(n)})}
 
 let tmr=null,rest=0,pausa=false;
 $('smGo').onclick=()=>{const b=[...Array(25).keys()].sort(()=>Math.random()-.5).slice(0,3).sort((a,c)=>a-c);$('smBolas').innerHTML='<span class="muted">Elige uno:</span>'+b.map(i=>`<button data-t="${i}">Tema ${i+1} · ${esc(TEMAS[i][0])}</button>`).join('');$('smBolas').querySelectorAll('button').forEach(x=>x.onclick=()=>arranca(+x.dataset.t))};
 function fmt(s){return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function arranca(i){rest=Math.max(10,+$('smMin').value||120)*60;pausa=false;$('smRun').classList.remove('hid');$('smTit').textContent='Tema '+(i+1)+' · '+TEMAS[i][0];$('smTxt').value='';$('smChk').innerHTML=CHK.map((c,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" style="width:auto;margin-top:5px"> ${esc(c)}</label>`).join('');$('smClock').textContent=fmt(rest);clearInterval(tmr);tmr=setInterval(()=>{if(pausa)return;rest--;$('smClock').textContent=fmt(Math.max(0,rest));if(rest<=0){clearInterval(tmr);$('smClock').textContent='¡Tiempo!'}},1000);marcaEstudio();$('smRun').scrollIntoView({behavior:'smooth'})}
+function arranca(i){rest=Math.max(10,+$('smMin').value||120)*60;pausa=false;$('smRun').classList.remove('hid');$('smTit').textContent='Tema '+(i+1)+' · '+TEMAS[i][0];$('smTxt').value='';$('smChk').innerHTML=CHK.map((c,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" style="width:auto;margin-top:5px"> ${esc(c)}</label>`).join('');$('smClock').textContent=fmt(rest);clearInterval(tmr);tmr=setInterval(()=>{if(pausa)return;rest--;$('smClock').textContent=fmt(Math.max(0,rest));if(rest<=0){clearInterval(tmr);$('smClock').textContent='¡Tiempo!'}},1000);suma('sims',1,20);marcaEstudio();$('smRun').scrollIntoView({behavior:'smooth'})}
 $('smPause').onclick=()=>{pausa=!pausa;$('smPause').textContent=pausa?'Seguir':'Pausa'};
 $('smEnd').onclick=()=>{clearInterval(tmr);$('smClock').textContent='Terminado'};
 $('smTxt').oninput=()=>{const n=$('smTxt').value.trim().split(/\s+/).filter(Boolean).length;$('smWords').textContent=n+' palabras'};
@@ -298,9 +320,40 @@ document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map
 $('cpCopy').onclick=async()=>{const t=JSON.stringify(S);$('cpTxt').value=t;try{await navigator.clipboard.writeText(t);$('cpMsg').textContent='Copiado. Pégalo en un documento o un correo.'}catch(e){$('cpTxt').select();$('cpMsg').textContent='Selecciona el texto de abajo y cópialo.'}};
 $('cpRest').onclick=()=>{try{const d=JSON.parse($('cpTxt').value);if(!d.cards||!d.temas)throw 0;S=d;save();$('cpMsg').textContent='Datos restaurados.';todo()}catch(e){$('cpMsg').textContent='Ese texto no es una copia válida.'}};
 
-const V=['hoy','temas','tarjetas','test','simulacro','ley','copia'];
-function ruta(){const h=location.hash.slice(1);const v=V.includes(h)?h:'hoy';V.forEach(x=>$('v-'+x).classList.toggle('hid',x!==v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v==='hoy')pintaHoy()}
-function todo(){cuenta();pintaTemas();llenaMazos();pintaHoy();ruta()}
+const MASC=n=>`<svg viewBox="0 0 120 120" width="100%" aria-label="Mascota"><circle cx="60" cy="66" r="44" fill="#f6d3dc"/><circle cx="60" cy="66" r="44" fill="none" stroke="#e7a9b8" stroke-width="3"/><path d="M60 22c-6-14 6-20 16-14-4 6-8 10-16 14z" fill="#9cc9a6"/><circle cx="45" cy="62" r="6" fill="#4a3540"/><circle cx="75" cy="62" r="6" fill="#4a3540"/><circle cx="47" cy="60" r="2" fill="#fff"/><circle cx="77" cy="60" r="2" fill="#fff"/><circle cx="36" cy="76" r="6" fill="#f0a9a0" opacity=".6"/><circle cx="84" cy="76" r="6" fill="#f0a9a0" opacity=".6"/>${n>=3?'<path d="M46 80q14 14 28 0" fill="none" stroke="#4a3540" stroke-width="4" stroke-linecap="round"/>':'<path d="M50 82q10 6 20 0" fill="none" stroke="#4a3540" stroke-width="4" stroke-linecap="round"/>'}</svg>`;
+const MEDS=[
+['semilla','Primera semilla','Tu primer día de estudio','#f6d3dc',s=>(S.racha||0)>=1],
+['racha7','Constancia','7 días seguidos','#fde3c8',s=>(S.maxRacha||0)>=7],
+['racha30','Mes de oro','30 días seguidos','#fbeeb5',s=>(S.maxRacha||0)>=30],
+['h10','10 horas','10 horas de estudio','#d8ecdc',s=>(s.min||0)>=600],
+['h50','50 horas','50 horas de estudio','#cfe6f2',s=>(s.min||0)>=3000],
+['h100','100 horas','100 horas de estudio','#e3dcf2',s=>(s.min||0)>=6000],
+['elefante','Memoria de elefante','500 tarjetas repasadas','#f6d3dc',s=>(s.cards||0)>=500],
+['test10','Diez tests','10 tests terminados','#d8ecdc',s=>(s.tests||0)>=10],
+['valiente','Simulacro valiente','Tu primer simulacro','#fde3c8',s=>(s.sims||0)>=1],
+['tema1','Tema dominado','Un tema marcado como dominado','#cfe6f2',s=>S.temas.some(t=>t.est==2)],
+['mitad','Media plaza','13 temas dominados','#e3dcf2',s=>S.temas.filter(t=>t.est==2).length>=13],
+['todo','Temario completo','Los 25 temas dominados','#fbeeb5',s=>S.temas.every(t=>t.est==2)]];
+function nivel(){const p=(S.st&&S.st.pts)||0;let n=1,need=100,acc=0;while(p>=acc+need){acc+=need;n++;need=Math.round(need*1.25)}return{n,p,desde:acc,need}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function suma(k,v,pts){S.st=S.st||{};S.st[k]=(S.st[k]||0)+v;const antes=nivel().n;S.st.pts=(S.st.pts||0)+(pts||0);if(nivel().n>antes)toast('¡Subes al nivel '+nivel().n+'! 🌱');S.maxRacha=Math.max(S.maxRacha||0,S.racha||0);MEDS.forEach(m=>{if(!S.med[m[0]]&&m[4](S.st)){S.med[m[0]]=hoyStr();toast('Nueva medalla: '+m[1])}});save()}
+const MSG=['¡Hola! Hoy es un buen día para dar un pasito.','Un ratito cada día vale más que un atracón el domingo.','¡Vas genial! Sigue regando tu plaza.','¡Qué constancia! Estoy muy orgullosa de ti.','¡Imparable! Tu plaza está cada vez más cerca.'];
+function pintaLogros(){const nv=nivel(),st=S.st||{};const r=S.racha||0;$('masc').innerHTML=MASC(r);$('mascMsg').textContent=MSG[Math.min(4,r>=30?4:r>=14?3:r>=7?2:r>=1?1:0)];$('nivelT').textContent='Nivel '+nv.n;$('nivelB').style.width=((nv.p-nv.desde)/nv.need*100)+'%';$('nivelP').textContent=(nv.p-nv.desde)+' de '+nv.need+' puntos para el nivel '+(nv.n+1);
+ const h=Math.floor((st.min||0)/60),m=(st.min||0)%60;$('stats').innerHTML=[['Días seguidos',r],['Mejor racha',S.maxRacha||r],['Horas de estudio',h+' h '+m+' min'],['Tarjetas repasadas',st.cards||0],['Tests',st.tests||0],['Simulacros',st.sims||0]].map(x=>`<div><b>${esc(x[1])}</b>${esc(x[0])}</div>`).join('');
+ $('medallas').innerHTML=MEDS.map(md=>{const on=!!S.med[md[0]];return `<div class="med ${on?'on':''}"><div class="ic" style="background:${md[3]}">${on?'★':'?'}</div><b>${esc(md[1])}</b><div class="muted" style="font-size:13px">${esc(md[2])}</div></div>`}).join('')}
+let cron=null,cronIni=0;
+function pintaCrono(){$('cronoT').textContent='Hoy: '+((S.dias||{})[hoyStr()]||0)+' min'}
+$('crono').onclick=()=>{if(cron){clearInterval(cron);cron=null;$('crono').textContent='▶ Estudiar';return}$('crono').textContent='⏸ Pausa';marcaEstudio();cron=setInterval(()=>{const d=hoyStr();S.dias[d]=(S.dias[d]||0)+1;suma('min',1,1);pintaCrono();if(location.hash==='#logros')pintaLogros()},60000)};
+let jgT=null;
+function poolJ(){const m=$('jgMazo').value;return S.cards.filter(c=>m==='*'||c.m===m)}
+$('jgParejas').onclick=()=>{const p=poolJ().sort(()=>Math.random()-.5).slice(0,6);if(p.length<3){$('jgBox').innerHTML='<p>Necesitas al menos 3 tarjetas en este bloque.</p>';return}const corta=t=>t.length>90?t.slice(0,88)+'…':t;const qs=p.map((c,i)=>({i,t:corta(c.q)})).sort(()=>Math.random()-.5),as=p.map((c,i)=>({i,t:corta(c.a)})).sort(()=>Math.random()-.5);let sel=null,hechas=0,fallos=0;$('jgBox').innerHTML='<h3>Une cada pregunta con su respuesta</h3><div class="pair">'+qs.map((q,k)=>`<button data-q="${q.i}">${esc(q.t)}</button>`).join('')+as.map(a=>`<button data-a="${a.i}" style="grid-column:2">${esc(a.t)}</button>`).join('')+'</div>';
+ // place answers in second column by reordering
+ const box=$('jgBox').querySelector('.pair');const qb=[...box.querySelectorAll('[data-q]')],ab=[...box.querySelectorAll('[data-a]')];box.innerHTML='';qb.forEach((q,k)=>{q.style.gridColumn='1';box.appendChild(q);if(ab[k]){ab[k].style.gridColumn='2';box.appendChild(ab[k])}});
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;if(b.dataset.q!=null){box.querySelectorAll('[data-q]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.q;return}if(sel==null)return;if(b.dataset.a===sel){b.classList.add('done');box.querySelector(`[data-q="${sel}"]`).classList.add('done');sel=null;hechas++;suma('ok',1,2);if(hechas===p.length){marcaEstudio();$('jgBox').insertAdjacentHTML('beforeend',`<p><b>¡Completado!</b> ${fallos} fallo${fallos==1?'':'s'}.</p>`)}}else{fallos++;b.classList.add('ko');setTimeout(()=>b.classList.remove('ko'),500)}})};
+$('jgReloj').onclick=()=>{const pool=poolJ();if(pool.length<4){$('jgBox').innerHTML='<p>Necesitas al menos 4 tarjetas en este bloque.</p>';return}let t=60,pts=0;clearInterval(jgT);const nueva=()=>{const c=pool[Math.floor(Math.random()*pool.length)];const ops=[c.a,...pool.filter(o=>o.a!==c.a).sort(()=>Math.random()-.5).slice(0,3).map(o=>o.a)].sort(()=>Math.random()-.5);$('jgBox').innerHTML=`<div class="row" style="justify-content:space-between"><div class="clock" id="jgClk">${t}</div><b>${pts} aciertos</b></div><h3>${esc(c.q)}</h3>`+ops.map(o=>`<button class="opt">${esc(o)}</button>`).join('');$('jgBox').querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>{if(ops[k]===c.a){pts++;suma('ok',1,2)}else{b.classList.add('ko')}if(t>0)setTimeout(nueva,ops[k]===c.a?100:500)})};nueva();marcaEstudio();jgT=setInterval(()=>{t--;const k=$('jgClk');if(k)k.textContent=t;if(t<=0){clearInterval(jgT);$('jgBox').innerHTML=`<h2>¡Tiempo!</h2><p>${pts} aciertos en un minuto.</p>`;S.recordReloj=Math.max(S.recordReloj||0,pts);save();$('jgBox').insertAdjacentHTML('beforeend',`<p class="muted">Tu récord: ${S.recordReloj}</p>`)}},1000)};
+const V=['hoy','temas','tarjetas','test','simulacro','juegos','logros','ley','copia'];
+function ruta(){const h=location.hash.slice(1);const v=V.includes(h)?h:'hoy';V.forEach(x=>$('v-'+x).classList.toggle('hid',x!==v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v==='hoy')pintaHoy();if(v==='logros')pintaLogros()}
+function todo(){S.st=S.st||{};S.dias=S.dias||{};S.med=S.med||{};cuenta();pintaTemas();llenaMazos();pintaHoy();pintaCrono();ruta()}
 addEventListener('hashchange',ruta);todo();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
