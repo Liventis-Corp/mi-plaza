@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi plaza · Oposiciones de Infantil</title>
+<meta name="claude:search" content="App de estudio para las oposiciones de maestra de Educación Infantil en Andalucía. Reúne los 25 temas con espacio para pegar y repasar cada tema, tarjetas de memoria con repaso espaciado, tests, simulacros de examen con sorteo de temas y cronómetro, y una chuleta de legislación. Aspecto de cuaderno escolar en tonos pastel: rosa, crema y verde salvia.">
+<meta name="theme-color" content="#f6d3dc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi plaza">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* VOICE: cálida y dulce, una compañera de estudio que anima sin agobiar.
+   IDEA: un cuaderno escolar de rayas con pestañas de colores, como el de una maestra de Infantil.
+   PICTURE: la tarjeta de repaso del día, grande, arriba; es la herramienta misma.
+   COLOUR and TYPE: pastel: rosa empolvado dominante, papel crema, verde salvia de acento, coral suave para fallos. Letra redondeada del sistema, sin fuentes externas.
+   LAYOUT: cabecera con cuenta atrás, pestañas que envuelven, una columna tranquila de hasta 980px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf5ec,#2a2226);--paper:light-dark(#fffdf9,#352b30);--ink:light-dark(#4a3540,#f6ece9);--soft:light-dark(#8a7480,#cbb8bf);--blue:light-dark(#b4566e,#f2a9bb);--blueBg:light-dark(#f6d3dc,#4a2f39);--sun:light-dark(#9cc9a6,#7fb58c);--coral:light-dark(#d07a6a,#f0a596);--line:light-dark(#efe3d8,#4a3d43);--ok:light-dark(#4e8a60,#9fd6ae);--hd:light-dark(#4a3540,#fbeef1);--hdSoft:light-dark(#7d5a68,#e7c9d2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:700;cursor:pointer}
+button.pri{background:var(--blue);color:light-dark(#fff,#2a2226)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}.muted{color:var(--soft)}.hid{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blueBg);color:var(--hd);padding:22px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(30px,4.5vw,46px);margin:0}.top p{margin:2px 0 0;color:var(--hdSoft)}
+.cd{background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.18));border-radius:16px;padding:10px 16px;display:flex;gap:14px;align-items:center}
+.cd b{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;font-size:34px;color:var(--blue);line-height:1}.cd input{width:auto;background:var(--paper);color:var(--ink);border-color:var(--line);padding:6px 8px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+nav a{color:var(--hdSoft);text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="wrap">
+ <div class="top">
+  <div><h1>Mi plaza</h1><p>Oposiciones de Educación Infantil · Andalucía</p></div>
+  <div class="cd"><div><b id="dias">—</b><div style="font-size:13px">días al examen</div></div><label style="font-size:13px">Fecha del examen<br><input type="date" id="fecha"></label><div><b id="racha">0</b><div style="font-size:13px">días seguidos</div></div></div>
+ </div>
+ <nav id="nav"><a href="#hoy">Hoy</a><a href="#temas">Temas</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a><a href="#simulacro">Simulacro</a><a href="#ley">Legislación</a><a href="#copia">Copia</a></nav>
+</div></header>
+
+<style>
+main{padding:26px 0 60px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.ruled{background-image:repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px);border-left:4px solid var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.big{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.big .q{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.big .a{font-size:18px;white-space:pre-wrap;border-top:2px dashed var(--line);padding-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--line)}
+.chip.s1{background:#fbe0e7;color:#8c3a50}.chip.s2{background:#d8ecdc;color:#2f6141}
+.tl{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.tl .n{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;font-size:22px;color:var(--blue)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g4 button{border-color:var(--line)}.g4 .r0{border-color:var(--coral);color:var(--coral)}
+@media(max-width:600px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-color:var(--line);color:var(--ink);font-weight:600}
+.opt.ok{border-color:var(--ok);background:light-dark(#e4f2e7,#2c4434)}.opt.ko{border-color:var(--coral);background:light-dark(#fbe7e3,#4a2c2a)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.clock{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,8vw,64px);color:var(--blue);line-height:1}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700}}
+</style>
+<main class="wrap">
+
+<section id="v-hoy">
+ <div class="card ruled big" id="hoyCard"></div>
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><h3>Temas</h3><div id="sumTemas"></div></div>
+  <div class="card"><h3>Tarjetas por bloque</h3><div id="sumMazos"></div></div>
+  <div class="card"><h3>Cómo usar la app</h3><p class="muted" style="margin:0">Cada día: repasa las tarjetas que tocan (unos 15 minutos), estudia un tema y crea tarjetas con lo que no quieres olvidar. Una vez por semana, haz un simulacro. Los datos se guardan en este navegador: haz una copia en la pestaña Copia de vez en cuando.</p></div>
+ </div>
+</section>
+
+<section id="v-temas" class="hid">
+ <div id="temaLista" class="card"></div>
+ <div id="temaEd" class="card hid">
+  <div class="row" style="justify-content:space-between"><h2 id="teTit" style="margin:0"></h2><button id="teVolver">Volver a la lista</button></div>
+  <p id="teEnun" class="muted"></p>
+  <label>Estado <select id="teEst"><option value="0">Sin empezar</option><option value="1">Estudiando</option><option value="2">Lo domino</option></select></label>
+  <p><label>Mi tema desarrollado (pega aquí tu texto)<textarea id="teTxt" rows="12"></textarea></label></p>
+  <p><label>Esquema e ideas clave<textarea id="teEsq" rows="5"></textarea></label></p>
+  <p><label>Autores y legislación que cito<textarea id="teAut" rows="3"></textarea></label></p>
+  <p><label>Crear tarjetas: una por línea, con <b>pregunta :: respuesta</b><textarea id="teCards" rows="4" placeholder="¿Qué dice Piaget del juego simbólico? :: Aparece en el estadio preoperacional..."></textarea></label></p>
+  <div class="row"><button class="pri" id="teAdd">Añadir tarjetas al tema</button><span id="teMsg" class="muted"></span></div>
+ </div>
+</section>
+
+<section id="v-tarjetas" class="hid">
+ <div class="row" style="margin-bottom:12px"><label style="flex:1 1 220px">Bloque <select id="rvMazo"></select></label><button id="rvGo" class="pri">Empezar repaso</button></div>
+ <div class="card ruled big" id="rvCard"><p class="muted">Elige un bloque y pulsa Empezar repaso.</p></div>
+ <div class="g4 hid" id="rvBtns" style="margin-top:12px"><button class="r0" data-g="0">Otra vez</button><button data-g="1">Difícil</button><button data-g="2">Bien</button><button data-g="3">Fácil</button></div>
+ <details class="card" style="margin-top:18px"><summary><b>Añadir o borrar tarjetas</b></summary>
+  <p><label>Bloque <select id="adMazo"></select></label></p>
+  <p><label>Pregunta<input id="adQ"></label></p><p><label>Respuesta<textarea id="adA" rows="3"></textarea></label></p>
+  <button class="pri" id="adGo">Guardar tarjeta</button>
+  <div id="adList" style="margin-top:14px;max-height:340px;overflow:auto"></div>
+ </details>
+</section>
+
+<section id="v-test" class="hid">
+ <div class="row" style="margin-bottom:12px"><label style="flex:1 1 220px">Bloque <select id="tsMazo"></select></label><button class="pri" id="tsGo">Nuevo test de 10 preguntas</button></div>
+ <div class="card" id="tsBox"><p class="muted">El test usa tus tarjetas: la respuesta correcta y otras tres del mismo bloque como opciones.</p></div>
+</section>
+
+<section id="v-simulacro" class="hid">
+ <div class="card">
+  <h2>Simulacro de la parte del tema</h2>
+  <p class="muted">Se sacan al azar 3 temas de los 25 y eliges uno, como en la prueba escrita con un temario de hasta 25 temas. Comprueba en tu convocatoria el número de bolas y el tiempo, porque pueden cambiar.</p>
+  <div class="row"><label>Minutos <input id="smMin" type="number" min="10" max="240" value="120" style="width:110px"></label><button class="pri" id="smGo">Sacar 3 bolas</button></div>
+  <div id="smBolas" class="row" style="margin-top:14px"></div>
+ </div>
+ <div class="card hid" id="smRun" style="margin-top:16px">
+  <div class="row" style="justify-content:space-between"><div class="clock" id="smClock">2:00:00</div><div class="row"><button id="smPause">Pausa</button><button id="smEnd">Terminar</button></div></div>
+  <h3 id="smTit" style="margin-top:12px"></h3>
+  <div class="grid"><div>
+   <b>Que no falte</b>
+   <div id="smChk"></div>
+  </div><div><span class="muted" id="smWords">0 palabras</span></div></div>
+  <textarea id="smTxt" rows="16" placeholder="Escribe aquí tu tema como en el examen…"></textarea>
+ </div>
+</section>
+
+<section id="v-ley" class="hid">
+ <div class="card"><h2>Chuleta de legislación</h2><p class="muted">Las normas que tienes que dominar, con lo esencial. Comprueba siempre la redacción vigente en el BOE o el BOJA.</p>
+ <table class="stack"><thead><tr><th>Norma</th><th>Qué regula</th><th>Lo que no puede faltar</th></tr></thead><tbody id="leyBody"></tbody></table></div>
+</section>
+
+<section id="v-copia" class="hid">
+ <div class="card"><h2>Copia de seguridad</h2>
+ <p class="muted">Tus temas y tarjetas viven en este navegador. Copia el texto y guárdalo en un documento o en un correo. Para recuperarlo, pégalo abajo y pulsa Restaurar.</p>
+ <div class="row"><button class="pri" id="cpCopy">Copiar mis datos</button><span id="cpMsg" class="muted"></span></div>
+ <p><textarea id="cpTxt" rows="6" placeholder="Pega aquí una copia para restaurarla"></textarea></p>
+ <button id="cpRest">Restaurar desde el texto pegado</button></div>
+</section>
+</main>
+
+<script>
+{
+const TEMAS=[
+["Características del niño y la niña hasta los 6 años","Factores del desarrollo, etapas, el primer año de vida y el papel de los adultos."],
+["Desarrollo psicomotor","La psicomotricidad en el currículo, sensación y percepción, organización sensorial y perceptiva, intervención educativa."],
+["Desarrollo de la personalidad y afectivo","Aportaciones de distintos autores, la conquista de la autonomía, directrices para la intervención."],
+["El niño descubre a los otros","Desarrollo social, la familia y la escuela como agentes de socialización, conflictos de la vida en grupo."],
+["Desarrollo cognitivo hasta los 6 años","El conocimiento de la realidad, observación y exploración del mundo físico, natural y social."],
+["Corrientes pedagógicas y psicológicas","Influencia en la educación infantil, visión actual, experiencias renovadoras, valoración crítica."],
+["La familia y la escuela","Expectativas familiares, período de adaptación, relaciones entre la familia y el equipo docente."],
+["Educación para la salud","Hábitos de descanso, higiene y actividad, prevención de accidentes, primeros auxilios, enfermedades infantiles."],
+["Alimentación, nutrición y dietética","Alimentación equilibrada, menús, trastornos relacionados, las comidas como momento educativo."],
+["La educación sexual en la etapa infantil","Identidad, roles, coeducación e igualdad."],
+["Capacidades generales de la etapa","Su consecución mediante los objetivos y contenidos de las áreas del currículo."],
+["Principios de intervención educativa","El enfoque globalizador, aprendizaje significativo, juego, actividad, observación y evaluación."],
+["La programación en el primer ciclo","Objetivos, contenidos y metodología para los niños y niñas de 0 a 3 años."],
+["La programación en el segundo ciclo","Objetivos, contenidos y metodología de 3 a 6 años; continuidad con Primaria."],
+["La función del maestro o maestra","Intencionalidad educativa, relación con el niño, el equipo educativo y las familias."],
+["Organización de los espacios y del tiempo","Criterios, ritmos y rutinas, ambientes y rincones, evaluación."],
+["Equipamiento, material y materiales curriculares","Selección, utilización y evaluación de los recursos."],
+["El desarrollo del lenguaje","Lenguaje y pensamiento, evolución de la comprensión y la expresión, la comunicación no verbal, problemas del lenguaje."],
+["La lengua en la educación infantil","Técnicas y recursos para la comprensión y la expresión oral, intencionalidad comunicativa, aproximación a la lectura y la escritura."],
+["La literatura infantil","El cuento, su valor educativo, criterios de selección, actividades a partir del cuento, la biblioteca de aula."],
+["La educación musical","El sonido y el silencio, actividades musicales, recursos, el folclore popular."],
+["La expresión plástica","Evolución, elementos básicos, objetivos, contenidos, materiales, actividades y estrategias."],
+["La expresión corporal","El gesto y el movimiento, el juego simbólico y el juego dramático, actividades."],
+["La imagen y los medios audiovisuales","Influencia de la imagen en el niño, lectura e interpretación, recursos y uso didáctico."],
+["El desarrollo lógico-matemático","Formación de capacidades, recursos, estrategias y actividades."]
+];
+const MAZOS=["Legislación","Autores","Mis temas"];
+const BASE=[
+["Legislación","¿Qué ley orgánica modifica la LOE y cuándo se aprobó?","LOMLOE: Ley Orgánica 3/2020, de 29 de diciembre, que modifica la LOE (Ley Orgánica 2/2006, de 3 de mayo)."],
+["Legislación","¿Qué edades abarca la Educación Infantil y cómo se organiza?","De 0 a 6 años, en dos ciclos: el primero de 0 a 3 años y el segundo de 3 a 6. Tiene carácter voluntario."],
+["Legislación","¿Qué norma estatal establece la ordenación y las enseñanzas mínimas de Infantil?","Real Decreto 95/2022, de 1 de febrero."],
+["Legislación","¿Cuáles son las tres áreas de Educación Infantil (RD 95/2022)?","1. Crecimiento en Armonía. 2. Descubrimiento y Exploración del Entorno. 3. Comunicación y Representación de la Realidad."],
+["Legislación","¿Qué norma regula la ordenación y el currículo de Infantil en Andalucía?","Decreto 100/2023, de 9 de mayo."],
+["Legislación","¿Qué orden andaluza desarrolla el currículo de Infantil, la atención a la diversidad y la evaluación?","Orden de 30 de mayo de 2023."],
+["Legislación","¿Qué real decreto regula el reglamento de ingreso en los cuerpos docentes?","Real Decreto 276/2007, de 23 de febrero (en su redacción vigente)."],
+["Legislación","¿Cuál es la ley de educación propia de Andalucía?","Ley 17/2007, de 10 de diciembre, de Educación de Andalucía (LEA)."],
+["Legislación","¿Cuántas competencias clave hay y cuáles son?","Ocho: comunicación lingüística; plurilingüe; matemática y en ciencia, tecnología e ingeniería (STEM); digital; personal, social y de aprender a aprender; ciudadana; emprendedora; conciencia y expresión culturales."],
+["Legislación","¿Cómo es la evaluación en Educación Infantil?","Global, continua y formativa. La observación directa y sistemática es la técnica principal."],
+["Legislación","¿Qué elementos tiene cada área en el currículo LOMLOE?","Competencias específicas, criterios de evaluación y saberes básicos."],
+["Legislación","¿Qué son las situaciones de aprendizaje?","Situaciones y actividades que implican que el alumnado despliegue actuaciones asociadas a las competencias clave y específicas, y que contribuyen a adquirirlas y desarrollarlas."],
+["Legislación","Objetivo de la etapa: ¿qué dice sobre el cuerpo?","Conocer su propio cuerpo y el de los otros, sus posibilidades de acción y aprender a respetar las diferencias."],
+["Legislación","Objetivo de la etapa: ¿qué dice sobre la convivencia?","Relacionarse con los demás en igualdad y adquirir pautas elementales de convivencia y relación social, ejercitarse en el uso de la empatía y la resolución pacífica de conflictos, evitando cualquier tipo de violencia."],
+["Legislación","Objetivo de la etapa: ¿qué dice sobre lógica, lectura y movimiento?","Iniciarse en las habilidades lógico-matemáticas, en la lectura y la escritura, y en el movimiento, el gesto y el ritmo."],
+["Legislación","¿Cuántos objetivos generales tiene la etapa de Infantil tras la LOMLOE?","Ocho (letras a a h); el último, promover, aplicar y desarrollar las normas sociales que fomentan la igualdad entre hombres y mujeres."],
+["Legislación","¿El segundo ciclo de Infantil es gratuito?","Sí, el segundo ciclo es gratuito. La LOMLOE prevé además extender progresivamente la oferta del primer ciclo."],
+["Autores","Piaget: ¿cuáles son sus estadios del desarrollo cognitivo?","Sensoriomotor (0-2), preoperacional (2-7), operaciones concretas (7-11/12) y operaciones formales (desde los 11/12)."],
+["Autores","Piaget: ¿qué son asimilación y acomodación?","Asimilación: integrar lo nuevo en los esquemas que ya se tienen. Acomodación: modificar los esquemas para ajustarse a lo nuevo. Su equilibrio es la equilibración."],
+["Autores","Vygotsky: ¿qué es la Zona de Desarrollo Próximo?","La distancia entre lo que el niño hace solo y lo que puede hacer con la ayuda de un adulto o de un compañero más capaz."],
+["Autores","¿Quién acuñó el término andamiaje?","Wood, Bruner y Ross (1976), a partir de las ideas de Vygotsky."],
+["Autores","Wallon: ¿qué estadio corresponde a los 3-6 años?","El estadio del personalismo, centrado en la construcción del yo y la oposición, la seducción y la imitación."],
+["Autores","Bowlby: ¿qué es la teoría del apego?","El vínculo afectivo que el bebé establece con su figura de cuidado y que le da seguridad para explorar."],
+["Autores","Ainsworth: ¿qué tipos de apego describió con la situación extraña?","Seguro, inseguro-evitativo e inseguro-ambivalente. Main y Solomon añadieron después el desorganizado."],
+["Autores","Erikson: ¿qué crisis corresponden a 0-6 años?","Confianza frente a desconfianza (0-1), autonomía frente a vergüenza y duda (1-3) e iniciativa frente a culpa (3-6)."],
+["Autores","Spitz: ¿cuáles son los organizadores psíquicos?","La sonrisa social (hacia los 3 meses), la angustia ante el extraño (hacia los 8 meses) y el no (hacia los 15 meses)."],
+["Autores","Montessori: ideas clave","Ambiente preparado, material sensorial autocorrectivo, periodos sensibles y la Casa dei Bambini (Roma, 1907)."],
+["Autores","Decroly: ideas clave","Centros de interés, globalización y método ideovisual de lectura. Escuela de l'Ermitage (Bruselas, 1907)."],
+["Autores","Hermanas Agazzi: ideas clave","Rosa y Carolina Agazzi, Mompiano (Brescia): las contraseñas para identificar objetos y el museo didáctico con objetos cotidianos."],
+["Autores","Froebel: ideas clave","Creó el Kindergarten (jardín de infancia) en Alemania; el juego como base y los dones, materiales de formas geométricas."],
+["Autores","Freinet: técnicas","Texto libre, imprenta escolar, correspondencia interescolar y asamblea de clase."],
+["Autores","Malaguzzi: ideas clave","Escuelas de Reggio Emilia, los cien lenguajes del niño, el atelier y la documentación pedagógica."],
+["Autores","Pikler: ideas clave","Instituto Lóczy (Budapest): movimiento libre, respeto a la iniciativa del bebé y cuidados de calidad."],
+["Autores","Gardner: ¿qué propuso?","Las inteligencias múltiples (1983); al principio siete, y en 1995 añadió la naturalista."],
+["Autores","Ausubel: ¿qué es el aprendizaje significativo?","Relacionar de forma sustantiva lo nuevo con lo que el alumno ya sabe."],
+["Autores","Bronfenbrenner: ¿qué sistemas tiene el modelo ecológico?","Microsistema, mesosistema, exosistema, macrosistema y cronosistema."],
+["Autores","Lowenfeld: ¿qué etapas de la expresión plástica corresponden a Infantil?","El garabateo (2-4 años) y la etapa preesquemática (4-7 años)."],
+["Autores","Luquet: ¿qué fases del realismo describió en el dibujo infantil?","Realismo fortuito, realismo fallido, realismo intelectual y realismo visual."],
+["Autores","Chomsky frente a Skinner en la adquisición del lenguaje","Chomsky: innatismo y dispositivo de adquisición del lenguaje (LAD). Skinner: conductismo, el lenguaje se aprende por refuerzo."],
+["Autores","Pedagogía musical: Dalcroze, Orff y Kodály","Dalcroze: rítmica y movimiento. Orff: instrumental Orff y palabra rítmica. Kodály: canto, folclore y fononimia."],
+["Autores","Psicomotricidad: Le Boulch, Lapierre y Aucouturier","Le Boulch: método psicocinético. Lapierre y Aucouturier: psicomotricidad relacional y vivenciada."]
+];
+const LEY=[
+["LOE modificada por la LOMLOE (LO 2/2006 y LO 3/2020)","Ley básica del sistema educativo","Infantil en los arts. 12 a 15: etapa 0-6, voluntaria, dos ciclos, segundo ciclo gratuito, finalidad y objetivos, principios pedagógicos."],
+["Real Decreto 95/2022, de 1 de febrero","Ordenación y enseñanzas mínimas de Infantil","Tres áreas; competencias clave y específicas; criterios de evaluación; saberes básicos; situaciones de aprendizaje; evaluación global, continua y formativa."],
+["Ley 17/2007, de Educación de Andalucía (LEA)","Ley educativa andaluza","Marco autonómico; cítala junto a la LOE en la introducción de tus temas."],
+["Decreto 100/2023, de 9 de mayo","Ordenación y currículo de Infantil en Andalucía","Concreción andaluza del RD 95/2022: principios, áreas, evaluación, atención a la diversidad, tránsito a Primaria."],
+["Orden de 30 de mayo de 2023","Desarrollo del currículo andaluz de Infantil","Competencias específicas, criterios y saberes por ciclo; atención a la diversidad; evaluación y documentos; situaciones de aprendizaje."],
+["Real Decreto 276/2007, de 23 de febrero","Reglamento de ingreso en los cuerpos docentes","Estructura de las pruebas, número de temas que se sortean según el temario, programación didáctica y su defensa."],
+["Orden de 9 de septiembre de 1993 (BOE de 21/09/1993)","Temario de Educación Infantil","Los 25 temas de la especialidad."]
+];
+const CHK=["Introducción que justifica el tema y lo conecta con la etapa","Índice claro","Legislación vigente citada (LOMLOE, RD 95/2022, Decreto 100/2023, Orden de 30 de mayo de 2023)","Autores bien citados","Ejemplos de aula reales (0-3 y 3-6)","Relación con las áreas y las competencias","Atención a la diversidad","Papel de la familia","Conclusión personal","Bibliografía y webgrafía"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoyStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return hoyStr(d)};
+const KEY='opoInf.v1';
+let S;
+function nuevo(){return{fecha:'',racha:0,ultimo:'',temas:TEMAS.map(()=>({est:0,txt:'',esq:'',aut:''})),cards:BASE.map((c,i)=>({id:'b'+i,m:c[0],q:c[1],a:c[2],ef:2.5,iv:0,due:hoyStr(),n:0}))}}
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!S.cards)S=nuevo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const mazosDe=()=>[...new Set([...MAZOS,...S.cards.map(c=>c.m)])];
+const due=m=>S.cards.filter(c=>(m==='*'||c.m===m)&&c.due<=hoyStr());
+
+function cuenta(){$('fecha').value=S.fecha||'';if(S.fecha){const d=Math.ceil((new Date(S.fecha+'T00:00')-new Date(hoyStr()+'T00:00'))/864e5);$('dias').textContent=d>=0?d:'—'}else $('dias').textContent='—';$('racha').textContent=S.racha||0}
+$('fecha').onchange=e=>{S.fecha=e.target.value;save();cuenta()};
+function marcaEstudio(){const h=hoyStr();if(S.ultimo===h)return;S.racha=(S.ultimo===addDays(-1))?(S.racha||0)+1:1;S.ultimo=h;save();cuenta()}
+
+function pintaHoy(){
+ const d=due('*').length,st=[0,1,2].map(k=>S.temas.filter(t=>t.est==k).length);
+ $('hoyCard').innerHTML=d?`<div class="q">Tienes ${d} tarjeta${d>1?'s':''} para repasar hoy</div><p class="muted" style="margin:0">Unos ${Math.max(1,Math.round(d*0.4))} minutos. Lo que repasas hoy se queda para el examen.</p><div class="row" style="justify-content:center"><button class="pri" id="hoyGo">Repasar ahora</button></div>`:`<div class="q">Hoy no te toca repasar ninguna tarjeta</div><p class="muted" style="margin:0">Aprovecha para estudiar un tema y crear tarjetas nuevas.</p><div class="row" style="justify-content:center"><a href="#temas"><button class="pri">Ir a los temas</button></a></div>`;
+ if(d)$('hoyGo').onclick=()=>{location.hash='tarjetas';$('rvMazo').value='*';empezar()};
+ $('sumTemas').innerHTML=[['Lo domino',st[2]],['Estudiando',st[1]],['Sin empezar',st[0]]].map(([l,n])=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${l}</span><b>${n} de 25</b></div><div class="bar"><i style="width:${n/25*100}%"></i></div></div>`).join('');
+ $('sumMazos').innerHTML=mazosDe().map(m=>{const t=S.cards.filter(c=>c.m===m),ap=t.filter(c=>c.iv>=21).length;return `<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${esc(m)}</span><b>${ap}/${t.length} afianzadas</b></div><div class="bar"><i style="width:${t.length?ap/t.length*100:0}%"></i></div></div>`}).join('');
+}
+
+const EST=['Sin empezar','Estudiando','Lo domino'];let temaAct=-1;
+function pintaTemas(){
+ $('temaLista').innerHTML='<h2>Los 25 temas</h2><p class="muted">Títulos abreviados del temario oficial (Orden de 9 de septiembre de 1993). Toca un tema para pegar tu desarrollo, tu esquema y crear tarjetas.</p>'+TEMAS.map((t,i)=>`<div class="tl" data-i="${i}" tabindex="0"><span class="n">${i+1}</span><span><b>${esc(t[0])}</b><br><span class="muted" style="font-size:14px">${esc(t[1])}</span></span><span class="chip s${S.temas[i].est}">${EST[S.temas[i].est]}</span></div>`).join('');
+ document.querySelectorAll('.tl').forEach(el=>{const f=()=>abreTema(+el.dataset.i);el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter')f()}});
+}
+function abreTema(i){temaAct=i;const t=S.temas[i];$('teTit').textContent='Tema '+(i+1)+' · '+TEMAS[i][0];$('teEnun').textContent=TEMAS[i][1];$('teEst').value=t.est;$('teTxt').value=t.txt;$('teEsq').value=t.esq;$('teAut').value=t.aut;$('teCards').value='';$('teMsg').textContent='';$('temaLista').classList.add('hid');$('temaEd').classList.remove('hid');scrollTo(0,0)}
+['teTxt','teEsq','teAut'].forEach(id=>$(id).oninput=()=>{if(temaAct<0)return;const k={teTxt:'txt',teEsq:'esq',teAut:'aut'}[id];S.temas[temaAct][k]=$(id).value;save()});
+$('teEst').onchange=()=>{S.temas[temaAct].est=+$('teEst').value;if(S.temas[temaAct].est)marcaEstudio();save()};
+$('teVolver').onclick=()=>{temaAct=-1;$('temaEd').classList.add('hid');$('temaLista').classList.remove('hid');pintaTemas()};
+$('teAdd').onclick=()=>{const m='Tema '+(temaAct+1);let n=0;$('teCards').value.split('\n').forEach(l=>{const p=l.split('::');if(p.length>=2&&p[0].trim()&&p.slice(1).join('::').trim()){S.cards.push({id:'u'+Date.now()+n,m,q:p[0].trim(),a:p.slice(1).join('::').trim(),ef:2.5,iv:0,due:hoyStr(),n:0});n++}});save();$('teMsg').textContent=n?`${n} tarjeta${n>1?'s':''} añadida${n>1?'s':''} al bloque ${m}.`:'Escribe cada tarjeta como pregunta :: respuesta.';if(n)$('teCards').value='';llenaMazos()};
+
+function llenaMazos(){const ms=mazosDe();const op=ms.map(m=>`<option value="${esc(m)}">${esc(m)} (${S.cards.filter(c=>c.m===m).length})</option>`).join('');$('rvMazo').innerHTML=`<option value="*">Todas las que tocan hoy</option>`+op;$('tsMazo').innerHTML=`<option value="*">Todas</option>`+op;$('adMazo').innerHTML=op;pintaLista()}
+let cola=[],actual=null,vista=false;
+function empezar(){cola=due($('rvMazo').value).sort(()=>Math.random()-.5);siguiente()}
+function siguiente(){actual=cola.shift();vista=false;if(!actual){$('rvCard').innerHTML='<div class="q">¡Repaso terminado!</div><p class="muted">Lo que no has acertado volverá pronto. Vuelve mañana.</p>';$('rvBtns').classList.add('hid');pintaHoy();return}
+ $('rvCard').innerHTML=`<span class="chip">${esc(actual.m)}</span><div class="q">${esc(actual.q)}</div><div class="row" style="justify-content:center"><button class="pri" id="rvVer">Ver respuesta</button></div><p class="muted" style="margin:0">Quedan ${cola.length+1}</p>`;$('rvBtns').classList.add('hid');$('rvVer').onclick=ver}
+function ver(){vista=true;$('rvCard').innerHTML=`<span class="chip">${esc(actual.m)}</span><div class="q">${esc(actual.q)}</div><div class="a">${esc(actual.a)}</div>`;$('rvBtns').classList.remove('hid')}
+function califica(g){const c=actual;if(g===0){c.iv=0;c.n=0;c.ef=Math.max(1.3,c.ef-.2);c.due=hoyStr();cola.push(c)}else{if(g===1){c.iv=Math.max(1,Math.round((c.iv||1)*1.2));c.ef=Math.max(1.3,c.ef-.15)}else if(g===2){c.iv=c.n===0?1:c.n===1?3:Math.round(c.iv*c.ef)}else{c.iv=c.n===0?3:Math.round(Math.max(c.iv,2)*c.ef*1.3);c.ef+=.15}c.n++;c.due=addDays(c.iv)}save();marcaEstudio();siguiente()}
+$('rvGo').onclick=empezar;document.querySelectorAll('#rvBtns button').forEach(b=>b.onclick=()=>califica(+b.dataset.g));
+document.addEventListener('keydown',e=>{if(location.hash!=='#tarjetas'||!actual||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(!vista&&(e.key===' '||e.key==='Enter')){e.preventDefault();ver()}else if(vista&&'1234'.includes(e.key))califica(+e.key-1)});
+$('adGo').onclick=()=>{const q=$('adQ').value.trim(),a=$('adA').value.trim();if(!q||!a)return;S.cards.push({id:'u'+Date.now(),m:$('adMazo').value||'Mis temas',q,a,ef:2.5,iv:0,due:hoyStr(),n:0});save();$('adQ').value='';$('adA').value='';llenaMazos()};
+function pintaLista(){const m=$('adMazo').value;$('adList').innerHTML=S.cards.filter(c=>c.m===m).map(c=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="flex:1">${esc(c.q)}</span><button data-del="${esc(c.id)}" style="min-height:36px;padding:4px 10px;border-color:var(--coral);color:var(--coral)">Borrar</button></div>`).join('')||'<p class="muted">Este bloque no tiene tarjetas.</p>';$('adList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.cards=S.cards.filter(c=>c.id!==b.dataset.del);save();llenaMazos()})}
+$('adMazo').onchange=pintaLista;
+
+let T=[],ti=0,ok=0;
+$('tsGo').onclick=()=>{const m=$('tsMazo').value;const pool=S.cards.filter(c=>m==='*'||c.m===m);if(pool.length<4){$('tsBox').innerHTML='<p>Necesitas al menos 4 tarjetas en este bloque para hacer un test.</p>';return}T=pool.sort(()=>Math.random()-.5).slice(0,10).map(c=>{const otras=pool.filter(o=>o.id!==c.id&&o.a!==c.a).sort(()=>Math.random()-.5).slice(0,3).map(o=>o.a);return{c,ops:[c.a,...otras].sort(()=>Math.random()-.5)}});ti=0;ok=0;pregunta()};
+function pregunta(){if(ti>=T.length){$('tsBox').innerHTML=`<h2>${ok} de ${T.length}</h2><p>${ok>=T.length*.8?'¡Muy bien! Esto ya lo tienes.':'Las que has fallado se han programado para repasar hoy.'}</p>`;pintaHoy();return}const p=T[ti];$('tsBox').innerHTML=`<p class="muted">Pregunta ${ti+1} de ${T.length}</p><h3>${esc(p.c.q)}</h3>`+p.ops.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('');$('tsBox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const bien=p.ops[+b.dataset.k]===p.c.a;$('tsBox').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(p.ops[+x.dataset.k]===p.c.a)x.classList.add('ok')});if(bien)ok++;else{b.classList.add('ko');p.c.due=hoyStr();p.c.iv=0;save()}marcaEstudio();const n=document.createElement('button');n.className='pri';n.textContent=ti+1<T.length?'Siguiente':'Ver resultado';n.style.marginTop='10px';n.onclick=()=>{ti++;pregunta()};$('tsBox').appendChild(n)})}
+
+let tmr=null,rest=0,pausa=false;
+$('smGo').onclick=()=>{const b=[...Array(25).keys()].sort(()=>Math.random()-.5).slice(0,3).sort((a,c)=>a-c);$('smBolas').innerHTML='<span class="muted">Elige uno:</span>'+b.map(i=>`<button data-t="${i}">Tema ${i+1} · ${esc(TEMAS[i][0])}</button>`).join('');$('smBolas').querySelectorAll('button').forEach(x=>x.onclick=()=>arranca(+x.dataset.t))};
+function fmt(s){return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function arranca(i){rest=Math.max(10,+$('smMin').value||120)*60;pausa=false;$('smRun').classList.remove('hid');$('smTit').textContent='Tema '+(i+1)+' · '+TEMAS[i][0];$('smTxt').value='';$('smChk').innerHTML=CHK.map((c,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" style="width:auto;margin-top:5px"> ${esc(c)}</label>`).join('');$('smClock').textContent=fmt(rest);clearInterval(tmr);tmr=setInterval(()=>{if(pausa)return;rest--;$('smClock').textContent=fmt(Math.max(0,rest));if(rest<=0){clearInterval(tmr);$('smClock').textContent='¡Tiempo!'}},1000);marcaEstudio();$('smRun').scrollIntoView({behavior:'smooth'})}
+$('smPause').onclick=()=>{pausa=!pausa;$('smPause').textContent=pausa?'Seguir':'Pausa'};
+$('smEnd').onclick=()=>{clearInterval(tmr);$('smClock').textContent='Terminado'};
+$('smTxt').oninput=()=>{const n=$('smTxt').value.trim().split(/\s+/).filter(Boolean).length;$('smWords').textContent=n+' palabras'};
+
+$('leyBody').innerHTML=LEY.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+
+$('cpCopy').onclick=async()=>{const t=JSON.stringify(S);$('cpTxt').value=t;try{await navigator.clipboard.writeText(t);$('cpMsg').textContent='Copiado. Pégalo en un documento o un correo.'}catch(e){$('cpTxt').select();$('cpMsg').textContent='Selecciona el texto de abajo y cópialo.'}};
+$('cpRest').onclick=()=>{try{const d=JSON.parse($('cpTxt').value);if(!d.cards||!d.temas)throw 0;S=d;save();$('cpMsg').textContent='Datos restaurados.';todo()}catch(e){$('cpMsg').textContent='Ese texto no es una copia válida.'}};
+
+const V=['hoy','temas','tarjetas','test','simulacro','ley','copia'];
+function ruta(){const h=location.hash.slice(1);const v=V.includes(h)?h:'hoy';V.forEach(x=>$('v-'+x).classList.toggle('hid',x!==v));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v==='hoy')pintaHoy()}
+function todo(){cuenta();pintaTemas();llenaMazos();pintaHoy();ruta()}
+addEventListener('hashchange',ruta);todo();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
