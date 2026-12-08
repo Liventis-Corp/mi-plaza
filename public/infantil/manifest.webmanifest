@@ -1,0 +1,23 @@
+{
+ "name": "Mi plaza · Oposiciones de Infantil",
+ "short_name": "Mi plaza Infantil",
+ "start_url": "/infantil/",
+ "scope": "/infantil/",
+ "display": "standalone",
+ "background_color": "#fbf5ec",
+ "theme_color": "#fbf5ec",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
