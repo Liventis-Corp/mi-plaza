@@ -30,6 +30,21 @@ input,select,textarea{background:var(--paper);border:2px solid var(--line);borde
 .wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}.muted{color:var(--soft)}.hid{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .esqv{font-size:15px;line-height:1.45}.esqT{text-align:center;font-weight:700;font-size:1.25em;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#fde2e7,#fff1dc);margin-bottom:16px}.esqT span{display:block;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.esqG{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.esqR{border:2px solid var(--c);border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--c) 9%,#fff)}.esqR h4{margin:0 0 8px;display:flex;gap:8px;align-items:center;font-size:1.05em}.esqR h4 span{background:var(--c);color:#fff;border-radius:50%;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85em}.esqR ul{margin:0;padding-left:18px}.esqR li{margin:3px 0}.esqR ul ul{padding-left:16px;font-size:.95em;border-left:2px dotted var(--c);margin:3px 0 6px}.esqR ul ul li{list-style:"– "}
+.mt{margin-top:16px;border:2px dashed #e9c6d2;background:#fffaf6}
+.mtPriv{font-size:13px;font-weight:800;color:#6f5562;background:#f3ecf8;border-radius:99px;padding:4px 10px}
+.mtAcc{gap:8px;flex-wrap:wrap}
+.mtSubir{position:relative;display:inline-flex;align-items:center;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:800;color:#fff;background:#b4566e;min-height:44px}
+.mtSubir input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.mtSubir:focus-within{outline:3px solid #f6d77f}
+.mtMsg{min-height:1.2em;font-weight:700;margin:10px 0 0}
+.mtForm{display:grid;gap:8px;background:#fff;border:2px solid #efe3d8;border-radius:16px;padding:14px;margin-top:10px}
+.mtSug{display:grid;gap:8px;margin-top:10px}
+.mtSugI{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;background:#fff;border:2px solid #efe3d8;border-radius:14px;padding:10px}
+.mtSugI input[type=checkbox]{width:22px;height:22px;margin-top:6px;accent-color:#b4566e}
+.mtSugI input[type=text],.mtSugI textarea{width:100%;box-sizing:border-box}
+.mtTxt{white-space:pre-wrap;line-height:1.7;font-size:17px}
+.mtTxt p{margin:0 0 .8em}
+#mtLect{margin-top:14px}
 </style>
 </head>
 <body>
@@ -117,7 +132,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1p
   <div class="row" style="justify-content:space-between"><h2 id="teTit" style="margin:0"></h2><button id="teVolver">Volver a la lista</button></div>
   <p id="teEnun" class="muted"></p>
  <div id="teOf" class="of"></div>
- <h3 id="teMias" style="margin-top:8px">Mis notas y adaptaciones</h3>
+ <div id="mtBox" class="card mt">
+  <div class="row" style="justify-content:space-between;align-items:center;margin:0"><h3 style="margin:0">✍️ Mi propio tema</h3><span class="mtPriv">🔒 Solo lo ves tú</span></div>
+  <p class="muted" style="margin:6px 0 12px">¿Ya tienes tu tema escrito? Súbelo en <b>PDF, Word o texto</b> y estúdialo aquí con el cuaderno. Después crea tus tarjetas en un momento.</p>
+  <div class="row mtAcc"><label class="pri mtSubir" tabindex="0">📎 Subir mi tema<input type="file" id="mtFile" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></label><button id="mtVer">📖 Leer mi tema</button><button id="mtSel">🃏 Tarjeta con lo marcado</button><button id="mtSug">✨ Sugerir tarjetas</button></div>
+  <p id="mtMsg" role="status" aria-live="polite" class="mtMsg"></p>
+  <div id="mtForm" class="mtForm hid"><label>Pregunta<input id="mtQ" placeholder="Escribe la pregunta"></label><label>Respuesta<textarea id="mtA" rows="3"></textarea></label><div class="row"><button class="pri" id="mtGuardar">Guardar tarjeta</button><button id="mtCancelar">Cancelar</button></div></div>
+  <div id="mtSugBox" class="hid"></div>
+  <div id="mtLect" class="hid"></div>
+ </div>
+ <h3 id="teMias" style="margin-top:18px">Mis notas y adaptaciones</h3>
   <label>Estado <select id="teEst"><option value="0">Sin empezar</option><option value="1">Estudiando</option><option value="2">Lo domino</option></select></label>
   <p><label>Mi tema desarrollado (pega aquí tu texto)<textarea id="teTxt" rows="12"></textarea></label></p>
   <p><label>Esquema e ideas clave<textarea id="teEsq" rows="5"></textarea></label></p>
@@ -501,7 +525,7 @@ function abrePlan(p){const ano=p==='ano';const url=pago(ano?CFG.pagoAno:CFG.pago
 addEventListener('hashchange',ruta);todo();
 if(CFG.api){if(U.token)entraApp();else muestraAcceso()}
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-window.MP={get S(){return S},save:()=>save(),suma:(a,b,c)=>suma(a,b,c),marcaEstudio:()=>marcaEstudio(),hoyStr:()=>hoyStr(),TEMAS,abreTema:i=>abreTema(i),pintaCrono:()=>pintaCrono(),api:(p,o)=>api(p,o),get U(){return U},planesHTML:()=>planesHTML(),APP,conApi:()=>!!CFG.api};
+window.MP={get S(){return S},save:()=>save(),suma:(a,b,c)=>suma(a,b,c),marcaEstudio:()=>marcaEstudio(),hoyStr:()=>hoyStr(),TEMAS,abreTema:i=>abreTema(i),pintaCrono:()=>pintaCrono(),api:(p,o)=>api(p,o),get U(){return U},planesHTML:()=>planesHTML(),APP,conApi:()=>!!CFG.api,get temaAct(){return temaAct},llenaMazos:()=>llenaMazos()};
 }
 </script>
 <style>
@@ -984,5 +1008,79 @@ setTimeout(()=>{if(M.conApi()&&!M.U.token)return;if(location.hash==='#casos')pin
 })();
 </script>
 
+<script>
+/* ---------- Mi propio tema: subir PDF/Word/texto y crear tarjetas ---------- */
+(function(){
+const M=window.MP,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MAXC=150000;let ultimaSel='';
+const msg=(t,err)=>{const m=$('mtMsg');m.textContent=t;m.style.color=err?'#b23b3b':'#2f6b50'};
+const ti=()=>M.temaAct;
+const txt=()=>($('teTxt').value||'');
+function carga(src){return new Promise((ok,ko)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('red'));document.head.appendChild(s)})}
+async function dePdf(buf){
+ await carga('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const doc=await pdfjsLib.getDocument({data:buf}).promise;let out=[];
+ for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const c=await pg.getTextContent();let l='';c.items.forEach(it=>{l+=it.str;if(it.hasEOL)l+='\n'});out.push(l.trim())}
+ return out.join('\n\n')}
+async function deDocx(buf){await carga('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');const r=await mammoth.extractRawText({arrayBuffer:buf});return r.value}
+function limpia(s){return s.replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/([a-záéíóúñ,])\n(?=[a-záéíóúñ])/g,'$1 ').trim()}
+$('mtFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||ti()<0)return;
+ if(f.size>25*1024*1024){msg('El archivo es muy grande (máximo 25 MB).',1);return}
+ const n=f.name.toLowerCase();msg('Leyendo «'+f.name+'»…');
+ try{let s;
+  if(n.endsWith('.pdf'))s=await dePdf(await f.arrayBuffer());
+  else if(n.endsWith('.docx'))s=await deDocx(await f.arrayBuffer());
+  else if(/\.(txt|md)$/.test(n))s=await f.text();
+  else{msg('Ese formato no vale. Sube un PDF, un Word (.docx) o un texto (.txt).',1);return}
+  s=limpia(s||'');
+  if(s.length<40){msg('No he podido leer texto en este archivo. Si es un PDF escaneado (una foto), prueba con el Word o pega el texto abajo.',1);return}
+  if(s.length>MAXC){s=s.slice(0,MAXC);msg('El tema era muy largo y he guardado los primeros 150.000 caracteres.',1)}
+  if(txt().trim()&&!confirm('Ya tienes texto en «Mi tema desarrollado». ¿Quieres cambiarlo por el del archivo?')){msg('No he cambiado nada.');return}
+  const ta=$('teTxt');ta.value=s;ta.dispatchEvent(new Event('input'));
+  const S=M.S;if(S.cuad)delete S.cuad['m'+ti()];M.save();
+  const pal=s.split(/\s+/).length;
+  msg('¡Tema subido! '+pal.toLocaleString('es-ES')+' palabras. Ya puedes leerlo, subrayarlo y crear tarjetas.');
+  try{if(JSON.stringify(S).length>850000)msg('Tema subido, pero tus datos ya ocupan mucho: se guardan en este dispositivo y puede que no se copien a otros.',1)}catch(_){}
+  lee(true);window.fkCara&&fkCara('fiesta',2500);
+ }catch(err){msg(err.message==='red'?'Necesitas conexión a internet para leer PDF y Word. Inténtalo de nuevo.':'No he podido leer el archivo. Prueba a guardarlo otra vez como PDF o Word.',1)}
+};
+function lee(abrir){const box=$('mtLect');const s=txt().trim();
+ if(!abrir&&!box.classList.contains('hid')){box.classList.add('hid');box.innerHTML='';$('mtVer').textContent='📖 Leer mi tema';return}
+ if(!s){msg('Todavía no tienes tema propio. Súbelo con «Subir mi tema» o pégalo abajo en «Mi tema desarrollado».',1);return}
+ box.innerHTML='';const d=document.createElement('div');d.className='mtTxt';d.innerHTML=s.split(/\n{2,}/).map(p=>'<p>'+esc(p)+'</p>').join('');box.appendChild(d);box.classList.remove('hid');$('mtVer').textContent='🙈 Cerrar mi tema';
+ if(window.cuaderno)try{window.cuaderno('m'+ti(),d)}catch(_){}
+}
+$('mtVer').onclick=()=>lee(false);
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s||s.isCollapsed)return;const n=s.anchorNode;if(n&&($('mtLect').contains(n)||$('teOf').contains(n)))ultimaSel=s.toString().trim()});
+function forma(q,a){$('mtQ').value=q||'';$('mtA').value=a||'';$('mtForm').classList.remove('hid');$('mtQ').focus()}
+$('mtSel').onclick=()=>{const s=(getSelection()&&getSelection().toString().trim())||ultimaSel;if(!s){msg('Marca con el dedo o el ratón un trozo de tu tema (o del resumen) y pulsa este botón.',1);return}forma('',s.slice(0,600));msg('Escribe la pregunta para esta respuesta.')};
+$('mtCancelar').onclick=()=>{$('mtForm').classList.add('hid')};
+function nueva(q,a){const S=M.S;const m='Tema '+(ti()+1);if(S.cards.some(c=>c.m===m&&c.q.trim().toLowerCase()===q.trim().toLowerCase()))return false;S.cards.push({id:'u'+Date.now()+Math.random().toString(36).slice(2,6),m,q,a,ef:2.5,iv:0,due:M.hoyStr(),n:0,mio:1});return true}
+$('mtGuardar').onclick=()=>{const q=$('mtQ').value.trim(),a=$('mtA').value.trim();if(!q||!a){msg('Falta la pregunta o la respuesta.',1);return}if(!nueva(q,a)){msg('Esa tarjeta ya la tenías.',1);return}M.save();M.llenaMazos();$('mtForm').classList.add('hid');ultimaSel='';msg('Tarjeta guardada en «Tema '+(ti()+1)+'». La verás en Tarjetas.');window.fkCara&&fkCara('feliz',1800)};
+function sugiere(s){const out=[],vis=new Set();const add=(q,a)=>{q=q.trim();a=a.trim().replace(/\s+/g,' ');if(q.length<4||a.length<8)return;if(a.length>320)a=a.slice(0,a.lastIndexOf(' ',317))+'…';const k=q.toLowerCase();if(vis.has(k))return;vis.add(k);out.push([q,a])};
+ const lin=s.split('\n').map(x=>x.trim()).filter(Boolean);
+ lin.forEach((l,k)=>{const m=l.replace(/^[-•*·\d.)\s]+/,'').match(/^([^:.!?]{3,70}?)\s*(?::|\s[–—-]\s)\s*(.{8,})$/);
+  if(m){const t=m[1].trim();add(t.split(/\s+/).length<=6?'¿Qué es o qué dice «'+t+'»?':t+'?',m[2]);return}
+  if(l.length<=80&&!/[.;,:]$/.test(l)&&/^[A-ZÁÉÍÓÚÑ0-9]/.test(l)&&lin[k+1]&&lin[k+1].length>80){const sig=lin[k+1].split(/(?<=[.!?])\s+/).slice(0,2).join(' ');add('¿Qué sabes de «'+l.replace(/^[\d.)\s]+/,'')+'»?',sig)}});
+ s.split(/(?<=[.!?])\s+/).forEach(f=>{const a=f.match(/\b([A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:\s+y\s+[A-ZÁÉÍÓÚ][a-záéíóúñ]+)?)\s*\((\d{4})\)/);if(a&&f.length<400)add('¿Qué aporta '+a[1]+' ('+a[2]+')?',f);
+  const l=f.match(/\b((?:Ley Orgánica|Real Decreto|Decreto|Orden|Instrucciones?)\s+[^,;]{3,60}?\d{4})/);if(l&&f.length<400)add('¿Qué establece '+l[1]+'?',f)});
+ return out.slice(0,40)}
+$('mtSug').onclick=()=>{const s=(txt()+'\n\n'+($('teEsq').value||'')).trim();const box=$('mtSugBox');
+ if(!s){msg('Primero sube o pega tu tema. Luego te propongo tarjetas.',1);return}
+ const L=sugiere(s);if(!L.length){msg('No he encontrado frases claras para tarjetas. Marca un trozo y usa «Tarjeta con lo marcado».',1);return}
+ box.innerHTML='<p style="margin:12px 0 6px"><b>Te propongo '+L.length+' tarjetas.</b> Revísalas, cámbialas si quieres y desmarca las que no te sirvan.</p><div class="mtSug">'+L.map(([q,a],k)=>'<div class="mtSugI"><input type="checkbox" checked aria-label="Usar tarjeta '+(k+1)+'" data-k="'+k+'"><div style="display:grid;gap:6px"><input type="text" value="'+esc(q)+'" aria-label="Pregunta '+(k+1)+'" data-q="'+k+'"><textarea rows="2" aria-label="Respuesta '+(k+1)+'" data-a="'+k+'">'+esc(a)+'</textarea></div></div>').join('')+'</div><div class="row" style="margin-top:10px"><button class="pri" id="mtAddSug">Añadir las marcadas</button><button id="mtCerrarSug">Cerrar</button></div>';
+ box.classList.remove('hid');msg('');
+ $('mtCerrarSug').onclick=()=>{box.classList.add('hid');box.innerHTML=''};
+ $('mtAddSug').onclick=()=>{let n=0;box.querySelectorAll('input[type=checkbox]').forEach(c=>{if(!c.checked)return;const k=c.dataset.k;const q=box.querySelector('[data-q="'+k+'"]').value,a=box.querySelector('[data-a="'+k+'"]').value;if(q.trim()&&a.trim()&&nueva(q,a))n++});M.save();M.llenaMazos();box.classList.add('hid');box.innerHTML='';msg(n?'¡'+n+' tarjetas nuevas en «Tema '+(ti()+1)+'»! Las tienes en Tarjetas.':'No había tarjetas nuevas que añadir.',!n);n&&window.fkCara&&fkCara('fiesta',2200)};
+};
+// al abrir otro tema, limpia la caja
+const ab=M.abreTema;window.addEventListener('hashchange',()=>{});
+const obs=new MutationObserver(()=>{const t=$('teTit').textContent;if(obs._t!==t){obs._t=t;$('mtLect').classList.add('hid');$('mtLect').innerHTML='';$('mtVer').textContent='📖 Leer mi tema';$('mtSugBox').classList.add('hid');$('mtSugBox').innerHTML='';$('mtForm').classList.add('hid');msg('');ultimaSel=''}});
+obs.observe($('teTit'),{childList:true,characterData:true,subtree:true});
+})();
+</script>
 </body>
 </html>
