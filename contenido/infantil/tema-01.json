@@ -286,17 +286,169 @@
   }
  ],
  "esquema": [
-  "Introducción: etapa con identidad propia · LOE-LOMLOE · RD 95/2022 · Decreto 100/2023",
-  "Características: genética + ambiente · integrador · cambios cuantitativos y cualitativos · leyes generales",
-  "Baltes: toda la vida · multidireccional · biología y entorno · recursos · plasticidad · contexto",
-  "Etapas: prenatal · nacimiento · 0-3 · 3-6",
-  "Primer año: recién nacido · 1 mes · 4 meses · 7 meses · 10 meses · sentidos",
-  "Paradigmas: Freud (5 etapas) · Piaget (4 estadios) · Vygotsky (interacción social)",
-  "Ámbitos: físico · psicomotor · cognitivo · socioafectivo · lingüístico",
-  "Factores: genéticos (Jacob: programa cerrado y abierto) · ambientales (físicos y psicosociales)",
-  "Posturas: innatista · ambientalista · interaccionista",
-  "Papel del adulto: familia y escuela · 6 pautas · art. 14 LOE-LOMLOE",
-  "Bibliografía"
+  {
+   "t": "Introducción",
+   "h": [
+    "Etapa con identidad propia → desarrollo integral",
+    "LOE modificada por LOMLOE (LO 3/2020)",
+    "RD 95/2022: enseñanzas mínimas",
+    "Decreto 100/2023: currículo en Andalucía",
+    "Conocer el desarrollo → intervención ajustada"
+   ]
+  },
+  {
+   "t": "Características generales",
+   "h": [
+    "Genética + ambiente",
+    "Integrador: todos los ámbitos a la vez",
+    "Cambios cuantitativos y cualitativos ordenados",
+    "Leyes generales",
+    {
+     "t": "Baltes (ciclo vital)",
+     "h": [
+      "Toda la vida",
+      "Multidireccional y multidimensional",
+      "Biología y entorno pesan distinto en cada etapa",
+      "Distribución de recursos",
+      "Plasticidad",
+      "Contexto histórico y cultural"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Etapas significativas",
+   "h": [
+    "Prenatal: formación de órganos, muy vulnerable",
+    "Nacimiento: adaptación progresiva",
+    "0-3: lenguaje, función simbólica, marcha, esfínteres, apego, autoconocimiento",
+    "3-6: higiene, iguales, moral heterónoma, lateralidad, amistad"
+   ]
+  },
+  {
+   "t": "Primer año de vida",
+   "h": [
+    "Recién nacido: respiración y temperatura inestables",
+    "1 mes: ritmos regulares, sonrisa social",
+    "4 meses: cabeza erguida, enfoca, gorjeos, ríe",
+    "7 meses: agarra y lleva a la boca, sentado, vocaliza",
+    "10 meses: gatea, de pie con apoyo, extraños, responde al «no»",
+    {
+     "t": "Sentidos",
+     "h": [
+      "Vista: contrastes → colores, rostro humano",
+      "Oído: desde antes de nacer, voz humana",
+      "Gusto: prefiere lo dulce",
+      "Olfato: succiona ante lo agradable",
+      "Tacto: boca → manos"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Paradigmas",
+   "h": [
+    {
+     "t": "Freud: 5 etapas psicosexuales",
+     "h": [
+      "Oral 0-1",
+      "Anal 1-3",
+      "Fálica 3-6",
+      "Latencia 6-pubertad",
+      "Genital desde la pubertad"
+     ]
+    },
+    {
+     "t": "Piaget: 4 estadios",
+     "h": [
+      "Sensoriomotor 0-2",
+      "Preoperacional 2-7",
+      "Operaciones concretas 7-11",
+      "Operaciones formales 11-12 →"
+     ]
+    },
+    "Vygotsky: interacción social, zona de desarrollo próximo"
+   ]
+  },
+  {
+   "t": "Ámbitos del desarrollo",
+   "h": [
+    "Físico: peso ×3 en el 1.er año, talla +50 %; leyes cefalocaudal y proximodistal; dientes 6-8 meses",
+    "Psicomotor 0-3: cabeza 3 m · gira 5 m · sentado 7 m · gatea 9-10 m · anda 12 m · escaleras 18-21 m · salta 2 a",
+    "Psicomotor 3-6: marcha, carrera, salto, lateralidad, esquema corporal",
+    "Cognitivo: sensoriomotor (permanencia del objeto) y preoperacional (simbólico, egocentrismo, centración, irreversibilidad)",
+    "Socioafectivo: apego, yo / no yo, autoconcepto, juego en paralelo, moral heterónoma",
+    {
+     "t": "Lingüístico",
+     "h": [
+      "Prelingüística 0-12 m: llanto, balbuceo (6 m), reduplicaciones",
+      "Lingüística 1-3: holofrase → 2 palabras → habla telegráfica",
+      "3-6: inflexiones y nexos, sintaxis, regulación emocional"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Factores del desarrollo",
+   "h": [
+    {
+     "t": "Genéticos",
+     "h": [
+      "Herencia: ADN de los progenitores",
+      "Jacob (1970): programa cerrado (calendario) y abierto (experiencia)"
+     ]
+    },
+    {
+     "t": "Ambientales",
+     "h": [
+      "Físicos: alimentación, higiene, salud, estimulación",
+      "Psicosociales: familiares y sociales"
+     ]
+    },
+    {
+     "t": "Posturas",
+     "h": [
+      "Innatista: Gesell, Chomsky",
+      "Ambientalista: Watson, Skinner",
+      "Interaccionista: Piaget, Vygotsky (la más aceptada)"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Papel de los adultos",
+   "h": [
+    "Familia = primer modelo social; escuela = segundo",
+    {
+     "t": "6 pautas",
+     "h": [
+      "Rutinas intencionales",
+      "Ambientes acogedores y seguros",
+      "Autonomía",
+      "Actividad = juego",
+      "Sentidos y esquema corporal",
+      "Hablar claro, sin infantilismos"
+     ]
+    },
+    {
+     "t": "Art. 14 LOE-LOMLOE",
+     "h": [
+      "14.3: afectividad, movimiento, lenguaje, convivencia, entorno",
+      "14.4: áreas y propuestas globalizadas",
+      "14.5: lengua extranjera, lectoescritura, números, TIC, arte",
+      "14.6: experiencias positivas, juego, afecto, apego seguro"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Bibliografía",
+   "h": [
+    "Arranz y García (2011)",
+    "LOE, LOMLOE, RD 95/2022, Decreto 100/2023",
+    "Gesell: El niño de 1 a 4 años"
+   ]
+  }
  ],
  "tarjetas": [
   [
