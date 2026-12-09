@@ -1,0 +1,54 @@
+[
+ {
+  "id": "pri-001",
+  "fecha": "2026-12-07",
+  "titulo": "Un alumno que no termina las tareas",
+  "tema": "Atención a la diversidad",
+  "nivel": "3.º de Primaria",
+  "enunciado": "Eres tutor o tutora de 3.º de Primaria (24 alumnos y alumnas). Hugo se distrae con facilidad, se levanta con frecuencia, pierde el material y casi nunca termina las tareas, aunque cuando se le explica de forma individual comprende los contenidos. Su familia está preocupada y la profesora de Educación Física comenta que en su clase «va muy bien».",
+  "preguntas": [
+   "¿Qué información recogerías y de quién?",
+   "¿Qué medidas de aula aplicarías?",
+   "¿Cuándo pondrías en marcha el protocolo NEAE y qué pasos seguirías?",
+   "¿Cómo colaborarías con la familia y con el equipo docente?"
+  ],
+  "orientaciones": "Estructura recomendada para tu respuesta:\n1. Introducción: identifica el problema y justifica su importancia con la normativa.\n2. Análisis del caso: qué observas, posibles causas, qué información te falta.\n3. Propuesta de intervención: objetivos, actuaciones con el alumnado, con el grupo, con las familias y con el equipo docente y de orientación.\n4. Evaluación y seguimiento: instrumentos y momentos.\n5. Conclusión breve y personal.\n\nIdeas clave: observación en distintas áreas y contextos; no etiquetar; DUA (tareas fraccionadas, instrucciones claras y visuales, agenda, ubicación en el aula, movimiento planificado, refuerzo positivo); coordinación del equipo docente; protocolo de las Instrucciones de 8 de marzo de 2017; colaboración con la familia sin diagnósticos.",
+  "normativa": "Decreto 101/2023, de 9 de mayo (currículo de Educación Primaria en Andalucía).\nOrden de 30 de mayo de 2023 (desarrollo del currículo, atención a la diversidad y evaluación en Educación Primaria).\nInstrucciones de 8 de marzo de 2017 (protocolo de detección e identificación del alumnado NEAE).",
+  "solucion": "Información: observación sistemática en varias áreas, registro de conductas, revisión de su historial escolar, entrevista con la familia y coordinación con el equipo docente (es significativo que en Educación Física, con más movimiento, funcione bien).\n\nMedidas de aula: sentarlo cerca del docente y lejos de distracciones; fraccionar las tareas en pasos con una lista de comprobación; instrucciones breves y apoyadas visualmente; agenda y rutinas de organización del material; pausas activas y encargos con movimiento; refuerzo positivo inmediato; trabajo cooperativo con roles.\n\nProtocolo: si tras aplicar las medidas durante un tiempo suficiente persisten las dificultades, se convoca al equipo docente con la orientadora, se informa a la familia y, si procede, se solicita la evaluación psicopedagógica.\n\nFamilia: entrevistas periódicas, agenda compartida, rutinas de estudio en casa y comunicación de avances, nunca solo de problemas.\n\nEvaluación: registro de tareas terminadas y de conducta, revisión quincenal de las medidas."
+ },
+ {
+  "id": "pri-002",
+  "fecha": "2026-12-07",
+  "titulo": "Un caso de exclusión en el recreo",
+  "tema": "Convivencia y acoso escolar",
+  "nivel": "5.º de Primaria",
+  "enunciado": "En tu clase de 5.º de Primaria detectas que Sara pasa los recreos sola. Varias compañeras han creado un grupo de mensajería en el que se burlan de ella y comparten fotos suyas sin permiso. Sara está más callada y su rendimiento ha bajado. Su madre te pide una tutoría urgente.",
+  "preguntas": [
+   "¿Qué harías en las primeras 24 horas?",
+   "¿Qué pasos establece el protocolo de actuación ante un posible acoso escolar?",
+   "¿Qué medidas tomarías con la alumna, con el grupo y con las familias?",
+   "¿Cómo trabajarías la prevención y la convivencia digital?"
+  ],
+  "orientaciones": "Estructura recomendada para tu respuesta:\n1. Introducción: identifica el problema y justifica su importancia con la normativa.\n2. Análisis del caso: qué observas, posibles causas, qué información te falta.\n3. Propuesta de intervención: objetivos, actuaciones con el alumnado, con el grupo, con las familias y con el equipo docente y de orientación.\n4. Evaluación y seguimiento: instrumentos y momentos.\n5. Conclusión breve y personal.\n\nIdeas clave: protección inmediata de la alumna; comunicar a la dirección; el protocolo de actuación en supuestos de acoso escolar de Andalucía (comunicación, recogida de información, medidas urgentes, información a las familias, comunicación a la comisión de convivencia y a la inspección, medidas y seguimiento); ciberacoso y uso de imágenes; educación emocional y en valores; ciudadanía digital.",
+  "normativa": "Decreto 101/2023, de 9 de mayo (currículo de Educación Primaria en Andalucía).\nOrden de 30 de mayo de 2023 (desarrollo del currículo, atención a la diversidad y evaluación en Educación Primaria).\nInstrucciones de 8 de marzo de 2017 (protocolo de detección e identificación del alumnado NEAE).\nOrden de 20 de junio de 2011, por la que se adoptan medidas para la promoción de la convivencia en los centros docentes sostenidos con fondos públicos (incluye el protocolo de actuación en supuestos de acoso escolar). Comprueba si se ha actualizado en tu convocatoria.",
+  "solucion": "Primeras 24 horas: escuchar a Sara en un espacio seguro, garantizar su protección (vigilancia en el recreo), informar de inmediato a la dirección y atender a la madre transmitiendo que el centro actúa.\n\nProtocolo: comunicación a la dirección; reunión del equipo directivo con la tutoría y la orientación; medidas urgentes de protección; recogida de información (observación, entrevistas a la alumna, a las presuntas agresoras, a observadores y a las familias); información a las familias implicadas; comunicación a la inspección y a la comisión de convivencia; adopción de medidas y seguimiento.\n\nMedidas: con Sara, apoyo emocional y figura de referencia; con las alumnas implicadas, medidas educativas y reparadoras (y disciplinarias si procede); con el grupo, tutorías sobre empatía, respeto, el papel de los observadores y el uso responsable de las redes; con las familias, colaboración y orientaciones sobre el uso de móviles.\n\nPrevención: plan de convivencia, alumnado ayudante, programa de ciudadanía digital (privacidad, imagen, consentimiento) y patios inclusivos.\n\nEvaluación: seguimiento semanal del bienestar de Sara y sociograma antes y después."
+ },
+ {
+  "id": "pri-003",
+  "fecha": "2026-12-07",
+  "titulo": "Diseñar una situación de aprendizaje sobre el agua",
+  "tema": "Programación y situaciones de aprendizaje",
+  "nivel": "4.º de Primaria",
+  "enunciado": "El centro participa en un programa de sostenibilidad y el claustro ha acordado trabajar el consumo responsable del agua. Como tutor o tutora de 4.º de Primaria, debes diseñar una situación de aprendizaje de unas 10 sesiones que integre al menos las áreas de Conocimiento del Medio Natural, Social y Cultural, Matemáticas y Lengua Castellana y Literatura. En el grupo hay un alumno con discapacidad visual.",
+  "preguntas": [
+   "Plantea el reto o producto final y su contextualización.",
+   "Selecciona competencias específicas, criterios de evaluación y saberes básicos de las áreas implicadas.",
+   "Describe la secuencia de actividades.",
+   "Explica las medidas DUA, en especial para el alumno con discapacidad visual.",
+   "Diseña la evaluación (técnicas e instrumentos)."
+  ],
+  "orientaciones": "Estructura recomendada para tu respuesta:\n1. Introducción: identifica el problema y justifica su importancia con la normativa.\n2. Análisis del caso: qué observas, posibles causas, qué información te falta.\n3. Diseño de la situación de aprendizaje: objetivos, actuaciones con el alumnado, con el grupo, con las familias y con el equipo docente y de orientación.\n4. Evaluación y seguimiento: instrumentos y momentos.\n5. Conclusión breve y personal.\n\nIdeas clave: reto auténtico (por ejemplo, una campaña para reducir el consumo de agua en el centro); conexión con los Objetivos de Desarrollo Sostenible; tareas de activación, desarrollo y aplicación; recogida de datos de consumo y gráficas; textos persuasivos; DUA: materiales en relieve o macrotipo, descripciones orales, lector de pantalla, tutoría entre iguales y coordinación con la ONCE; evaluación con rúbrica, portafolio y autoevaluación.",
+  "normativa": "Decreto 101/2023, de 9 de mayo (currículo de Educación Primaria en Andalucía).\nOrden de 30 de mayo de 2023 (desarrollo del currículo, atención a la diversidad y evaluación en Educación Primaria).\nInstrucciones de 8 de marzo de 2017 (protocolo de detección e identificación del alumnado NEAE).",
+  "solucion": "Reto: «Guardianes del agua»: el alumnado investiga el consumo de agua del centro y lanza una campaña con carteles, un pódcast y una propuesta a la dirección.\n\nCurrículo: selecciona del Decreto 101/2023 y de la Orden de 30 de mayo de 2023 las competencias específicas relacionadas con la sostenibilidad (Conocimiento del Medio), la recogida e interpretación de datos (Matemáticas) y la producción de textos orales y escritos (Lengua), con sus criterios de evaluación y saberes básicos de 2.º ciclo.\n\nSecuencia: 1) activación con una pregunta y un vídeo; 2) investigación del ciclo del agua y de su uso; 3) medición del consumo en el centro y gráficas; 4) entrevista al conserje o a una persona experta; 5-7) elaboración de la campaña; 8) ensayo; 9) presentación al resto del centro; 10) evaluación y reflexión.\n\nDUA y discapacidad visual: materiales en macrotipo o braille, gráficas en relieve, descripciones orales, uso de su tableta con lector de pantalla, compañero o compañera de apoyo, ubicación y orden estables del aula, coordinación con el equipo especializado de la ONCE.\n\nEvaluación: rúbrica del producto final, lista de cotejo del trabajo en equipo, portafolio, autoevaluación y coevaluación con dianas."
+ }
+]
