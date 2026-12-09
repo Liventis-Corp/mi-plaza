@@ -1,15 +1,451 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mi plaza · Apps de oposiciones · La Profe Escarlata</title><meta name="description" content="Apps para preparar las oposiciones de maestro de Educación Infantil y Primaria en Andalucía: resúmenes, esquemas, tarjetas, tests y juegos. Tema 1 gratis.">
-<link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#fbf5ec">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi plaza · App para las oposiciones de Infantil y Primaria en Andalucía · La Profe Escarlata</title>
+<meta name="description" content="Prepara las oposiciones de maestro de Educación Infantil y Primaria en Andalucía con Mi plaza: temas con resumen y esquema, tarjetas, tests, casos prácticos semanales, programación descargable en PDF y Fawkis. Tema 1 gratis.">
+<meta property="og:title" content="Mi plaza · Tu app para las oposiciones de Infantil y Primaria">
+<meta property="og:description" content="Temas, esquemas, tarjetas, tests, casos prácticos y tu programación. El tema 1 es gratis. Con Fawkis 🦉">
+<meta property="og:image" content="/fawkis-mail.png">
+<meta name="theme-color" content="#fbf5ec">
+<link rel="icon" href="/icon-192.png">
 <script>(function(){var q=location.search;if(/pago=ok/.test(q)){var a=/app=primaria/.test(q)?'primaria':'infantil';location.replace('/'+a+'/'+q)}})()</script>
-<style>body{margin:0;background:#fbf5ec;color:#4a3540;font:17px/1.6 ui-rounded,"SF Pro Rounded",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:32px 18px 60px;text-align:center}
-.rb span:nth-child(5n+1){color:#d9668a}.rb span:nth-child(5n+2){color:#e8925f}.rb span:nth-child(5n+3){color:#d7a92c}.rb span:nth-child(5n+4){color:#4f9f78}.rb span:nth-child(5n+5){color:#4f8fc0}
-h1{font-size:clamp(40px,7vw,64px);margin:6px 0}img{width:130px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:28px 0;text-align:left}
-.c{background:#fffdf9;border-radius:22px;padding:24px;border-top:8px solid #f4a7b9;box-shadow:0 8px 24px rgba(74,53,64,.08)}.c.p{border-color:#a9d4ee}.c h2{margin:0 0 6px}.c a{display:inline-flex;margin-top:14px;padding:12px 20px;border-radius:14px;background:#b4566e;color:#fff;font-weight:800;text-decoration:none}.c.p a{background:#3f7183}
-small{color:#8a7480}a{color:#b4566e}</style></head><body><main>
-<img src="/icon-512.png" alt="Fawkis, la mascota"><h1 class="rb"><span>M</span><span>i</span> <span>p</span><span>l</span><span>a</span><span>z</span><span>a</span></h1>
-<p><b>Las apps de oposiciones de La Profe Escarlata</b><br>Resúmenes, esquemas, tarjetas, tests y juegos para estudiar un poquito cada día con Fawkis. Andalucía.</p>
-<div class="g"><div class="c"><h2>Educación Infantil</h2><p>Los 25 temas del temario de Infantil con la normativa andaluza enlazada al BOE y al BOJA.</p><p><b>Tema 1 gratis.</b> Premium: 2,99 €/mes o 30 €/año.</p><a href="/infantil/">Entrar en Infantil</a></div>
-<div class="c p"><h2>Educación Primaria</h2><p>Los 25 temas del temario de Primaria con la normativa andaluza enlazada al BOE y al BOJA.</p><p><b>Tema 1 gratis.</b> Premium: 2,99 €/mes o 30 €/año.</p><a href="/primaria/">Entrar en Primaria</a></div></div>
-<p><small>Para instalarla en el móvil: abre la app y, en el menú del navegador, pulsa «Añadir a pantalla de inicio».<br><a href="/condiciones.html">Condiciones</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a></small></p>
-</main></body></html>
+<style>
+:root{--bg:#fbf5ec;--paper:#fffdf9;--ink:#4a3540;--soft:#86707c;--rosa:#d9668a;--rosaBg:#fbe3ea;--peach:#e8925f;--peachBg:#fde9df;--butter:#d7a92c;--butterBg:#fdf3d2;--mint:#4f9f78;--mintBg:#e2f5ea;--sky:#4f8fc0;--skyBg:#e3f2fb;--lila:#8f74c9;--lilaBg:#efe8fb;--line:#efe3d8;--teal:#3f7183;--vino:#a84a68}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+.franja{height:7px;background:linear-gradient(90deg,#f4a7b9,#f8b99a,#f6d77f,#9fd8bd,#a9d4ee,#c9b6ec)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(30px,4.6vw,44px);text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:var(--soft);max-width:44ch;margin:0 auto 40px;font-size:19px}
+.eyebrow{display:inline-block;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--vino);background:var(--rosaBg);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.center{text-align:center}
+.rb span:nth-child(5n+1){color:var(--rosa)}.rb span:nth-child(5n+2){color:var(--peach)}.rb span:nth-child(5n+3){color:var(--butter)}.rb span:nth-child(5n+4){color:var(--mint)}.rb span:nth-child(5n+5){color:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;border-radius:16px;font:inherit;font-weight:900;font-size:18px;text-decoration:none;cursor:pointer;border:0;transition:transform .1s,box-shadow .1s}
+.btn.pri{color:#fff;background:linear-gradient(90deg,#d9668a,#e8925f);box-shadow:0 5px 0 var(--vino)}
+.btn.pri:active{transform:translateY(3px);box-shadow:0 2px 0 var(--vino)}
+.btn.sec{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,input:focus,select:focus{outline:3px solid #f6d77f;outline-offset:2px}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(251,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:24px;text-decoration:none;color:var(--ink)}
+.logo img{width:42px;height:42px}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header nav a{text-decoration:none;color:var(--ink);font-weight:800;font-size:16px}
+header .btn{min-height:44px;font-size:16px;padding:0 18px}
+@media (max-width:760px){header nav a.n{display:none}}
+
+/* hero */
+.hero{padding:56px 0 64px;background:
+ radial-gradient(circle at 4% 20%,var(--butterBg) 0 110px,transparent 111px),
+ radial-gradient(circle at 98% 10%,var(--skyBg) 0 150px,transparent 151px),
+ radial-gradient(circle at 90% 90%,var(--mintBg) 0 100px,transparent 101px),
+ radial-gradient(circle at 10% 95%,var(--lilaBg) 0 90px,transparent 91px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,66px);letter-spacing:-.5px;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#f6d77f 62%)}
+.hero p.sub{font-size:20px;color:#6f5562;max-width:36ch;margin:0 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.chips li{padding:7px 14px;border-radius:999px;font-weight:800;font-size:15px}
+.chips li:nth-child(6n+1){background:var(--rosaBg)}.chips li:nth-child(6n+2){background:var(--peachBg)}.chips li:nth-child(6n+3){background:var(--butterBg)}.chips li:nth-child(6n+4){background:var(--mintBg)}.chips li:nth-child(6n+5){background:var(--skyBg)}.chips li:nth-child(6n+6){background:var(--lilaBg)}
+.escena{position:relative;max-width:360px;margin:0 auto}
+.movil{border:10px solid #3d2e36;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(74,53,64,.25);aspect-ratio:390/760}
+.movil img{width:100%;height:100%;object-fit:cover;object-position:top}
+.escena .fk{position:absolute;width:130px;right:-46px;bottom:-24px;filter:drop-shadow(0 8px 10px rgba(63,113,131,.25));animation:bote 2.8s ease-in-out infinite;transform-origin:50% 90%}
+.escena .bocadillo{position:absolute;right:-30px;bottom:118px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:800;font-size:15px;max-width:190px;box-shadow:0 6px 16px rgba(74,53,64,.1);animation:aparece .6s .5s both}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p.sub{margin-inline:auto}.hero .ctas,.chips{justify-content:center}.escena{max-width:300px;margin-top:10px}.escena .fk{right:-30px;width:110px}.escena .bocadillo{right:-10px}}
+
+/* oposiciones */
+.opos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.op{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 10px 30px rgba(74,53,64,.06);border-top:10px solid var(--rosa)}
+.op.pri{border-top-color:var(--sky)}
+.op h3{font-size:28px;margin-bottom:6px}
+.op ul{padding-left:20px;margin:12px 0 20px}
+.op li{margin:4px 0}
+@media (max-width:760px){.opos{grid-template-columns:1fr}}
+
+/* funciones */
+.bg2{background:var(--paper);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{border-radius:22px;padding:24px;background:var(--bg)}
+.f .ico{font-size:34px;line-height:1;margin-bottom:10px}
+.f h3{font-size:21px;margin-bottom:6px}
+.f p{margin:0;color:#6f5562;font-size:17px}
+.f:nth-child(6n+1){background:var(--rosaBg)}.f:nth-child(6n+2){background:var(--peachBg)}.f:nth-child(6n+3){background:var(--butterBg)}.f:nth-child(6n+4){background:var(--mintBg)}.f:nth-child(6n+5){background:var(--skyBg)}.f:nth-child(6n+6){background:var(--lilaBg)}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* galería */
+.galeria{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:thin}
+.galeria figure{flex:0 0 220px;margin:0;scroll-snap-align:center;text-align:center}
+.galeria .movil{border-width:8px;border-radius:32px}
+.galeria figcaption{margin-top:12px;font-weight:800}
+.galeria figcaption span{display:block;font-weight:500;color:var(--soft);font-size:15px}
+.galeria{justify-content:safe center;padding-inline:20px}
+
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+.paso{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.paso::before{counter-increment:p;content:counter(p);position:absolute;top:-20px;left:24px;width:44px;height:44px;border-radius:50%;background:var(--rosa);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.paso:nth-child(2)::before{background:var(--butter)}.paso:nth-child(3)::before{background:var(--mint)}
+.paso h3{font-size:21px;margin:10px 0 6px}
+.paso p{margin:0;color:#6f5562}
+@media (max-width:760px){.pasos{grid-template-columns:1fr;gap:34px}}
+
+/* precios */
+.toggle{display:flex;justify-content:center;gap:8px;margin:0 auto 30px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px;width:max-content;max-width:100%}
+.toggle button{border:0;background:none;font:inherit;font-weight:900;font-size:17px;padding:10px 20px;border-radius:999px;cursor:pointer;color:var(--soft)}
+.toggle button[aria-pressed=true]{background:var(--rosa);color:#fff}
+.toggle button[data-a=primaria][aria-pressed=true]{background:var(--sky)}
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;position:relative}
+.plan.dest{border:3px solid var(--rosa);box-shadow:0 18px 40px rgba(217,102,138,.18)}
+.plan .tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--rosa);color:#fff;font-weight:900;font-size:14px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:22px}
+.plan .pr{font-size:46px;font-weight:900;margin:10px 0 0;line-height:1}
+.plan .pr small{font-size:18px;color:var(--soft);font-weight:700}
+.plan .nota{color:var(--soft);font-size:15px;margin:6px 0 16px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.plan li{padding:5px 0 5px 30px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:4px;color:var(--mint);font-weight:900}
+.plan .btn{width:100%}
+.aviso{text-align:center;color:var(--soft);font-size:16px;margin:22px auto 0;max-width:60ch}
+@media (max-width:900px){.planes{grid-template-columns:1fr;max-width:440px;margin:0 auto}.plan.dest{order:-1}}
+
+/* registro */
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 12px 34px rgba(74,53,64,.08)}
+label.l{display:block;font-weight:800;margin:14px 0 6px;font-size:16px}
+input,select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--rosa) 50%),linear-gradient(135deg,var(--rosa) 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:18px 0 0;color:#6b5560}
+.ok input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;padding:0;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--rosa)}
+.card .btn{width:100%;margin-top:18px}
+#msg{min-height:1.4em;margin:12px 0 0;font-weight:700;text-align:center}
+#msg.err{color:#c0504a}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hecho{text-align:center}
+.hecho img{width:96px;margin:0 auto;animation:bote 2.6s ease-in-out infinite}
+.hecho .links{display:grid;gap:10px;margin:16px 0}
+.hecho .links a{display:block;text-decoration:none;font-weight:900;border-radius:16px;padding:14px;color:#fff}
+.hecho .links a.infantil{background:var(--rosa)}.hecho .links a.primaria{background:var(--sky)}
+.reg .txt h2{text-align:left}
+.reg .txt ul{padding-left:0;list-style:none}
+.reg .txt li{padding:6px 0 6px 36px;position:relative}
+.reg .txt li span{position:absolute;left:0}
+@media (max-width:860px){.reg{grid-template-columns:1fr}.reg .txt h2{text-align:center}}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:30px;padding:34px}
+.sobre img{width:260px;height:260px;object-fit:cover;border-radius:50%;border:8px solid var(--rosaBg)}
+.sobre h2{text-align:left}
+.sobre blockquote{margin:18px 0 0;padding:14px 18px;border-left:5px solid var(--butter);background:var(--butterBg);border-radius:0 14px 14px 0;font-style:italic}
+@media (max-width:760px){.sobre{grid-template-columns:1fr;text-align:center}.sobre img{width:200px;height:200px;margin:0 auto}.sobre h2{text-align:center}}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+.faq details{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:0 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:900;padding:18px 0;list-style:none;position:relative;padding-right:34px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:28px;color:var(--rosa)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:#6f5562}
+
+/* final */
+.final{text-align:center;background:linear-gradient(135deg,var(--rosaBg),var(--peachBg) 40%,var(--butterBg));border-radius:32px;padding:50px 24px}
+.final img{width:120px;margin:0 auto 8px;animation:bote 2.8s ease-in-out infinite}
+.final h2{margin-bottom:10px}
+.final p{margin:0 auto 24px;max-width:44ch}
+footer{text-align:center;font-size:15px;color:var(--soft);padding:30px 20px 44px}
+footer p{margin:6px 0}
+.hid{display:none!important}
+@keyframes bote{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-6px) rotate(-6deg)}30%{transform:translateY(-6px) rotate(6deg)}40%{transform:translateY(-6px) rotate(-6deg)}55%{transform:translateY(0) rotate(0)}}
+@keyframes aparece{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="franja" aria-hidden="true"></div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#"><img src="/fawkis.webp" alt="" width="42" height="42"><span class="rb"><span>M</span><span>i</span> <span>p</span><span>l</span><span>a</span><span>z</span><span>a</span></span></a>
+  <nav>
+   <a class="n" href="#incluye">Qué incluye</a>
+   <a class="n" href="#precios">Precios</a>
+   <a class="n" href="#preguntas">Preguntas</a>
+   <a class="btn pri" href="#registro">Empieza gratis</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Oposiciones de Maestro · Andalucía</span>
+   <h1>Estudia con calma.<br><em>Llega a tu plaza.</em></h1>
+   <p class="sub">La app de La Profe Escarlata para preparar las oposiciones de <b>Educación Infantil</b> y <b>Educación Primaria</b>: temas, esquemas, tarjetas, tests, casos prácticos y tu programación, todo en el móvil.</p>
+   <div class="ctas">
+    <a class="btn pri" href="#registro">Empieza gratis con el Tema 1 ✨</a>
+    <a class="btn sec" href="#precios">Ver precios</a>
+   </div>
+   <ul class="chips" aria-label="Qué incluye">
+    <li>📚 Temario oficial</li><li>🗺️ Esquemas</li><li>🃏 Tarjetas</li><li>🧩 Casos semanales</li><li>📘 Programación en PDF</li><li>🌱 Tu jardín</li>
+   </ul>
+  </div>
+  <div class="escena">
+   <div class="movil"><img src="/img/s-hoy.webp" alt="Pantalla de inicio de la app Mi plaza con las tarjetas del día" width="292" height="570"></div>
+   <span class="bocadillo">¡Hola! Soy Fawkis y te acompaño hasta tu plaza 🦉</span>
+   <img class="fk" src="/fawkis/hola.webp" alt="Fawkis, la mascota de Mi plaza, saludando" width="130" height="130" onerror="this.src='/fawkis.webp'">
+  </div>
+ </div>
+</section>
+
+<section id="oposiciones">
+ <div class="wrap">
+  <h2>Elige tu oposición</h2>
+  <p class="lead">Hay una app para cada especialidad, con su temario, su normativa y sus casos.</p>
+  <div class="opos">
+   <article class="op">
+    <h3>🌸 Educación Infantil</h3>
+    <p class="muted">Para la etapa de 0 a 6 años.</p>
+    <ul>
+     <li>Temario oficial de Infantil</li>
+     <li>Normativa andaluza: Decreto 100/2023 y Orden de 30 de mayo de 2023</li>
+     <li>Casos prácticos de aula de 3, 4 y 5 años</li>
+     <li>Programación con las partes comunes ya escritas</li>
+    </ul>
+    <a class="btn pri" href="#registro" data-pre="infantil">Quiero la de Infantil</a>
+   </article>
+   <article class="op pri">
+    <h3>💙 Educación Primaria</h3>
+    <p class="muted">Para la etapa de 6 a 12 años.</p>
+    <ul>
+     <li>Temario oficial de Primaria</li>
+     <li>Normativa andaluza: Decreto 101/2023 y Orden de 30 de mayo de 2023</li>
+     <li>Casos prácticos de los tres ciclos</li>
+     <li>Programación con las partes comunes ya escritas</li>
+    </ul>
+    <a class="btn pri" href="#registro" data-pre="primaria" style="background:linear-gradient(90deg,#4f8fc0,#6fb3d9);box-shadow:0 5px 0 #3f7183">Quiero la de Primaria</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="incluye" class="bg2">
+ <div class="wrap">
+  <h2>Todo lo que necesitas, en un solo sitio</h2>
+  <p class="lead">Pensada para estudiar en ratos cortos, sin agobios y sin perder el hilo.</p>
+  <div class="grid">
+   <div class="f"><div class="ico">📖</div><h3>Temas con resumen</h3><p>Cada tema explicado con claridad, con su normativa al día y su bibliografía.</p></div>
+   <div class="f"><div class="ico">🗺️</div><h3>Esquemas visuales</h3><p>Un mapa de colores por tema para verlo todo de un vistazo. Se puede imprimir o guardar en PDF.</p></div>
+   <div class="f"><div class="ico">🃏</div><h3>Tarjetas de repaso</h3><p>Repaso espaciado: la app te enseña cada día solo las tarjetas que tocan.</p></div>
+   <div class="f"><div class="ico">✅</div><h3>Tests y simulacros</h3><p>Tests por tema, verdadero o falso, huecos, ordenar y simulacros con sorteo de temas.</p></div>
+   <div class="f"><div class="ico">🧩</div><h3>Casos prácticos cada semana</h3><p>Un caso nuevo cada semana, con orientaciones, normativa y solución. Los anteriores se quedan.</p></div>
+   <div class="f"><div class="ico">📘</div><h3>Tu programación</h3><p>Índice detallado con las partes comunes ya escritas. Completas lo tuyo y la descargas en PDF.</p></div>
+   <div class="f"><div class="ico">✏️</div><h3>Cuaderno interactivo</h3><p>Subraya los temas, escribe con lápices virtuales y pega pósits con tus notas.</p></div>
+   <div class="f"><div class="ico">🌱</div><h3>Tu jardín de la opo</h3><p>Cada rato de estudio planta una semilla. Mira cómo crece tu jardín día a día.</p></div>
+   <div class="f"><div class="ico">🦉</div><h3>Fawkis te anima</h3><p>Tu compañero de estudio celebra tus avances y te da ánimo cuando más lo necesitas.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="dentro">
+ <div class="wrap">
+  <h2>Así es por dentro</h2>
+  <p class="lead">Capturas reales de la app de Infantil.</p>
+ </div>
+ <div class="galeria" tabindex="0" aria-label="Capturas de la app">
+  <figure><div class="movil"><img src="/img/s-hoy.webp" alt="Pantalla Hoy" loading="lazy"></div><figcaption>Hoy<span>Lo que te toca repasar</span></figcaption></figure>
+  <figure><div class="movil"><img src="/img/s-resumen.webp" alt="Resumen del tema con herramientas de subrayado" loading="lazy"></div><figcaption>Cuaderno<span>Subraya, dibuja y pega pósits</span></figcaption></figure>
+  <figure><div class="movil"><img src="/img/s-esquema.webp" alt="Esquema visual del Tema 1" loading="lazy"></div><figcaption>Esquema<span>El tema de un vistazo</span></figcaption></figure>
+  <figure><div class="movil"><img src="/img/s-tarjetas.webp" alt="Tarjeta de repaso" loading="lazy"></div><figcaption>Tarjetas<span>Repaso espaciado</span></figcaption></figure>
+  <figure><div class="movil"><img src="/img/s-jardin.webp" alt="Elige tu semilla en Mi jardín" loading="lazy"></div><figcaption>Mi jardín<span>Estudia y haz crecer tus plantas</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="bg2">
+ <div class="wrap">
+  <h2>Empieza en tres pasos</h2>
+  <p class="lead">Sin descargar nada de ninguna tienda. Funciona en el móvil, la tablet y el ordenador.</p>
+  <div class="pasos">
+   <div class="paso"><h3>Regístrate gratis</h3><p>Deja tu nombre y tu email. Te llega un correo con el botón para abrir tu app.</p></div>
+   <div class="paso"><h3>Prueba el Tema 1</h3><p>Está completo y es gratis: resumen, esquema, tarjetas y test. Sin tarjeta de crédito.</p></div>
+   <div class="paso"><h3>Desbloquéalo todo</h3><p>Elige tu plan y paga con el mismo email. Al entrar, se abre todo el contenido.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="precios">
+ <div class="wrap">
+  <h2>Precios claros</h2>
+  <p class="lead">Elige tu oposición. Cada app tiene su propio plan.</p>
+  <div class="toggle" role="group" aria-label="Elige la app">
+   <button type="button" data-a="infantil" aria-pressed="true">🌸 Infantil</button>
+   <button type="button" data-a="primaria" aria-pressed="false">💙 Primaria</button>
+  </div>
+  <div class="planes">
+   <article class="plan">
+    <h3>Gratis</h3>
+    <p class="pr">0 €</p>
+    <p class="nota">Para siempre</p>
+    <ul><li>Tema 1 completo</li><li>Esquema, tarjetas y test del Tema 1</li><li>Cuaderno y jardín</li><li>El primer caso práctico</li></ul>
+    <a class="btn sec" href="#registro">Empezar gratis</a>
+   </article>
+   <article class="plan dest">
+    <span class="tag">El favorito · ahorras 5,88 €</span>
+    <h3>Anual</h3>
+    <p class="pr">30 € <small>/ año</small></p>
+    <p class="nota">Sale a 2,50 € al mes</p>
+    <ul><li>Todos los temas, según se publican</li><li>Todos los casos prácticos semanales</li><li>Programación con descarga en PDF</li><li>Tests, simulacros y juegos</li><li>Todas las novedades</li></ul>
+    <a class="btn pri" data-plan="ano" href="#">Quiero el plan anual</a>
+   </article>
+   <article class="plan">
+    <h3>Mensual</h3>
+    <p class="pr">2,99 € <small>/ mes</small></p>
+    <p class="nota">Cancela cuando quieras</p>
+    <ul><li>Todo lo del plan anual</li><li>Sin permanencia</li><li>Ideal para el último empujón</li></ul>
+    <a class="btn sec" data-plan="mes" href="#">Quiero el plan mensual</a>
+   </article>
+  </div>
+  <p class="aviso">💡 <b>Importante:</b> paga con el <b>mismo email</b> con el que entras en la app. Así se desbloquea todo solo. El pago es seguro con Stripe.</p>
+ </div>
+</section>
+
+<section id="registro" class="bg2">
+ <div class="wrap reg">
+  <div class="txt">
+   <span class="eyebrow">Gratis</span>
+   <h2>Recibe tu app en tu email</h2>
+   <ul>
+    <li><span>💌</span>Te mandamos el enlace para abrirla e instalarla en el móvil.</li>
+    <li><span>📖</span>Empiezas ya con el Tema 1 completo.</li>
+    <li><span>🔓</span>Cuando quieras, te pasas al plan completo.</li>
+   </ul>
+  </div>
+  <div class="card" id="caja">
+   <form id="f" novalidate>
+    <label class="l" for="nombre">Tu nombre</label>
+    <input id="nombre" name="nombre" autocomplete="given-name" placeholder="María" maxlength="60" required>
+    <label class="l" for="email">Tu email</label>
+    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" required>
+    <label class="l" for="app">¿Qué oposición preparas?</label>
+    <select id="app" name="app" required>
+     <option value="" disabled selected>Elige tu oposición…</option>
+     <option value="infantil">🌸 Educación Infantil</option>
+     <option value="primaria">💙 Educación Primaria</option>
+     <option value="ambas">🌈 Las dos</option>
+    </select>
+    <div class="trap" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></div>
+    <label class="ok"><input type="checkbox" id="acepto" required> <span>Acepto la <a href="/privacidad.html" target="_blank">política de privacidad</a> y recibir el email con la app.</span></label>
+    <button class="btn pri" id="go" type="submit">Quiero mi app ✨</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+   </form>
+   <div id="hecho" class="hecho hid">
+    <img src="/fawkis/fiesta.webp" alt="" onerror="this.src='/fawkis.webp'">
+    <h2 style="font-size:28px">¡Hecho, <span id="hNombre"></span>! 🎉</h2>
+    <p>Te hemos enviado un email con tu enlace. Si no lo ves en un par de minutos, mira en <b>spam</b> o en <b>promociones</b>.</p>
+    <div class="links" id="links"></div>
+    <p class="muted" style="margin:0">¿Quieres todo el temario? <a href="#precios">Mira los planes</a> y paga con este mismo email.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sobre">
+   <img src="/aranza.webp" alt="Aránzazu Rodríguez, La Profe Escarlata" width="260" height="260" loading="lazy">
+   <div>
+    <span class="eyebrow">Quién está detrás</span>
+    <h2>Soy Aránzazu Rodríguez, La Profe Escarlata</h2>
+    <p>Formadora y consultora en tecnología educativa. He creado Mi plaza para que prepares la oposición con orden, con buenas herramientas y con paz: un poco cada día, sin perderte.</p>
+    <blockquote>«Todo lo puedo en Cristo que me fortalece» (Flp 4,13)</blockquote>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="preguntas" class="bg2">
+ <div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <p class="lead">Y si te queda alguna duda, escríbenos.</p>
+  <div class="faq">
+   <details><summary>¿Es de verdad gratis el Tema 1?</summary><p>Sí. El Tema 1 está completo, con resumen, esquema, tarjetas y test, y no te pedimos tarjeta de crédito. También puedes usar el cuaderno, el jardín y el primer caso práctico.</p></details>
+   <details><summary>¿Tengo que descargarla de una tienda de apps?</summary><p>No. Se abre desde el navegador y se instala en la pantalla de inicio del móvil como cualquier app. En el email te explicamos cómo hacerlo en iPhone y en Android.</p></details>
+   <details><summary>¿Están ya todos los temas?</summary><p>Los temas se van publicando poco a poco. Con tu plan tienes todos los que ya están y cada tema nuevo en cuanto sale, sin pagar nada más.</p></details>
+   <details><summary>¿Cada cuánto hay casos prácticos nuevos?</summary><p>Cada semana se añade un caso nuevo, y los anteriores no se borran nunca. Así vas acumulando práctica para el examen.</p></details>
+   <details><summary>¿Cómo funciona la programación?</summary><p>Tienes un índice detallado. Las partes comunes (marco normativo, competencias, objetivos, metodología, evaluación…) ya vienen escritas. Tú completas el resto a tu manera y la descargas en PDF.</p></details>
+   <details><summary>¿Es para Andalucía?</summary><p>Sí. La normativa, los casos y la programación siguen la legislación andaluza y el formato de la convocatoria.</p></details>
+   <details><summary>¿Puedo cancelar el plan mensual?</summary><p>Sí, cuando quieras y sin permanencia. Sigues teniendo acceso hasta el final del periodo que ya has pagado.</p></details>
+   <details><summary>Ya he pagado, ¿cómo lo activo?</summary><p>Entra en tu app con el mismo email con el que pagaste. Te llega un código de 6 cifras y, al ponerlo, se abre todo el contenido.</p></details>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="final">
+   <img src="/fawkis/animo.webp" alt="" onerror="this.src='/fawkis.webp'">
+   <h2>Tu plaza empieza hoy</h2>
+   <p>Un rato de estudio cada día, una semilla más en tu jardín. Fawkis te espera.</p>
+   <a class="btn pri" href="#registro">Empieza gratis ✨</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>Mi plaza es una app de <a href="https://laprofeescarlata.es/">La Profe Escarlata</a></p>
+ <p><a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/condiciones.html">Condiciones</a></p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const PAGO={infantil:{mes:'https://buy.stripe.com/aFa6oB6uF9e29b31ff6EU07',ano:'https://buy.stripe.com/8x25kx9GRfCq3QJcXX6EU06'},primaria:{mes:'https://buy.stripe.com/28E28l9GRcqefzr1ff6EU09',ano:'https://buy.stripe.com/5kQdR33itbma2MF3nn6EU08'}};
+const params=new URLSearchParams(location.search);
+let appSel=['infantil','primaria'].includes(params.get('app'))?params.get('app'):'infantil';
+let emailReg='';
+function pintaPlanes(){
+ document.querySelectorAll('.toggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===appSel));
+ document.querySelectorAll('[data-plan]').forEach(a=>{let u=PAGO[appSel][a.dataset.plan];if(emailReg)u+='?prefilled_email='+encodeURIComponent(emailReg);a.href=u;a.target='_blank';a.rel='noopener'});
+}
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{appSel=b.dataset.a;pintaPlanes()});
+document.querySelectorAll('[data-pre]').forEach(a=>a.addEventListener('click',()=>{$('app').value=a.dataset.pre;appSel=a.dataset.pre;pintaPlanes()}));
+const pre=params.get('app');if(['infantil','primaria','ambas'].includes(pre))$('app').value=pre;
+pintaPlanes();
+const nombres={infantil:'🌸 Abrir Mi plaza · Infantil',primaria:'💙 Abrir Mi plaza · Primaria'};
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const msg=$('msg');msg.className='';msg.textContent='';
+ const d={nombre:$('nombre').value.trim(),email:$('email').value.trim(),app:$('app').value,acepto:$('acepto').checked,web:$('f').web.value,origen:params.get('utm_source')||'landing-venta'};
+ if(!d.nombre){msg.className='err';msg.textContent='Escribe tu nombre.';$('nombre').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){msg.className='err';msg.textContent='Revisa tu email.';$('email').focus();return}
+ if(!d.app){msg.className='err';msg.textContent='Elige qué oposición preparas.';$('app').focus();return}
+ if(!d.acepto){msg.className='err';msg.textContent='Marca la casilla de privacidad para poder enviarte el email.';return}
+ $('go').disabled=true;$('go').textContent='Enviando…';
+ try{
+  const r=await fetch('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'Algo ha fallado. Inténtalo otra vez.');
+  $('hNombre').textContent=d.nombre;
+  const apps=d.app==='ambas'?['infantil','primaria']:[d.app];
+  $('links').innerHTML=apps.map(a=>`<a class="${a}" href="/${a}/">${nombres[a]}</a>`).join('');
+  emailReg=d.email;if(d.app!=='ambas')appSel=d.app;pintaPlanes();
+  $('f').classList.add('hid');$('hecho').classList.remove('hid');
+  $('caja').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(err){msg.className='err';msg.textContent=err.message}
+ finally{$('go').disabled=false;$('go').textContent='Quiero mi app ✨'}
+});
+</script>
+</body>
+</html>
