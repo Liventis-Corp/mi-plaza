@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi plaza · Descarga tu app de oposiciones · La Profe Escarlata</title>
+<meta name="description" content="Apps de estudio para las oposiciones de Infantil y Primaria en Andalucía, con Fawkis. Déjanos tu nombre y tu email y te enviamos el enlace de descarga. Tema 1 gratis.">
+<meta property="og:title" content="Mi plaza · Tu app para las oposiciones de Infantil y Primaria">
+<meta property="og:description" content="Resúmenes, esquemas, tarjetas, tests y juegos. El tema 1 es gratis. Con Fawkis 🦉">
+<meta property="og:image" content="/fawkis-mail.png">
+<meta name="theme-color" content="#fbf5ec">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--bg:#fbf5ec;--paper:#fffdf9;--ink:#4a3540;--soft:#8a7480;--rosa:#d9668a;--rosaBg:#fbe3ea;--peach:#e8925f;--peachBg:#fde9df;--butter:#d7a92c;--butterBg:#fdf3d2;--mint:#4f9f78;--mintBg:#e2f5ea;--sky:#4f8fc0;--skyBg:#e3f2fb;--lila:#8f74c9;--lilaBg:#efe8fb;--line:#efe3d8;--teal:#3f7183}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:
+ radial-gradient(circle at 6% 8%,var(--butterBg) 0 90px,transparent 91px),
+ radial-gradient(circle at 96% 4%,var(--skyBg) 0 120px,transparent 121px),
+ radial-gradient(circle at 92% 62%,var(--mintBg) 0 80px,transparent 81px),
+ radial-gradient(circle at 4% 78%,var(--lilaBg) 0 100px,transparent 101px),var(--bg);
+ color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(env(safe-area-inset-top),18px) 16px 32px}
+.franja{position:fixed;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#f4a7b9,#f8b99a,#f6d77f,#9fd8bd,#a9d4ee,#c9b6ec);z-index:5}
+main{max-width:480px;margin:0 auto}
+.hero{text-align:center;padding-top:8px}
+.fawkis{width:132px;height:132px;display:block;margin:0 auto -4px;filter:drop-shadow(0 8px 10px rgba(63,113,131,.2));animation:bote 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.bocadillo{display:inline-block;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:6px 14px;font-weight:800;font-size:15px;position:relative;margin-bottom:6px;animation:aparece .6s .4s both}
+.bocadillo::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--paper);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+h1{font-size:clamp(40px,11vw,54px);line-height:1;margin:8px 0 6px;letter-spacing:-.5px}
+.rb span:nth-child(5n+1){color:var(--rosa)}.rb span:nth-child(5n+2){color:var(--peach)}.rb span:nth-child(5n+3){color:var(--butter)}.rb span:nth-child(5n+4){color:var(--mint)}.rb span:nth-child(5n+5){color:var(--sky)}
+.sub{margin:0 auto 14px;max-width:34ch;color:#7d5a68;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chips li{padding:7px 13px;border-radius:999px;font-weight:800;font-size:14px}
+.chips li:nth-child(1){background:var(--rosaBg)}.chips li:nth-child(2){background:var(--peachBg)}.chips li:nth-child(3){background:var(--butterBg)}.chips li:nth-child(4){background:var(--mintBg)}.chips li:nth-child(5){background:var(--skyBg)}.chips li:nth-child(6){background:var(--lilaBg)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 10px 30px rgba(74,53,64,.08)}
+.card h2{margin:0 0 4px;font-size:23px}
+.card .muted{margin:0 0 16px}
+.muted{color:var(--soft)}
+label.f{display:block;font-weight:800;margin:12px 0 5px;font-size:15px}
+input,select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--rosa) 50%),linear-gradient(135deg,var(--rosa) 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus{outline:3px solid #f6d77f;outline-offset:1px;border-color:var(--rosa)}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0 4px;color:#6b5560}
+.ok input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;padding:0;border-radius:6px;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--rosa)}
+a{color:var(--teal)}
+button{width:100%;margin-top:16px;min-height:56px;border:0;border-radius:16px;font:inherit;font-size:19px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(90deg,#d9668a,#e8925f);box-shadow:0 5px 0 #a84a68;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #a84a68}
+button[disabled]{opacity:.65;cursor:wait}
+#msg{min-height:1.4em;margin:12px 0 0;font-weight:700;text-align:center}
+#msg.err{color:#c0504a}
+.hecho{text-align:center}
+.hecho h2{font-size:26px}
+.hecho .links{display:grid;gap:10px;margin:14px 0}
+.hecho .links a{display:block;text-decoration:none;font-weight:900;border-radius:16px;padding:14px;color:#fff}
+.hecho .links a.infantil{background:var(--rosa)}.hecho .links a.primaria{background:var(--sky)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.precio{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.precio div{border-radius:18px;padding:12px;text-align:center}
+.precio div:nth-child(1){background:var(--mintBg)}.precio div:nth-child(2){background:var(--skyBg)}
+.precio b{display:block;font-size:24px;color:var(--teal);line-height:1.1}
+.precio small{color:var(--soft);font-size:13px}
+footer{text-align:center;font-size:13px;color:var(--soft);margin-top:24px}
+footer p{margin:4px 0}
+.hid{display:none!important}
+@keyframes bote{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-6px) rotate(-6deg)}30%{transform:translateY(-6px) rotate(6deg)}40%{transform:translateY(-6px) rotate(-6deg)}55%{transform:translateY(0) rotate(0)}}
+@keyframes aparece{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="franja" aria-hidden="true"></div>
+<main>
+  <section class="hero">
+    <span class="bocadillo">¡Hola! Soy Fawkis 👋</span>
+    <img class="fawkis" src="/fawkis.webp" width="132" height="132" alt="Fawkis, la mascota de Mi plaza, saludando">
+    <h1 class="rb"><span>M</span><span>i</span> <span>p</span><span>l</span><span>a</span><span>z</span><span>a</span></h1>
+    <p class="sub">Tu app para las oposiciones de <b>Infantil</b> y <b>Primaria</b> en Andalucía, de La Profe Escarlata.</p>
+    <ul class="chips" aria-label="Qué incluye">
+      <li>📚 25 temas</li><li>🧠 Esquemas</li><li>🃏 Tarjetas</li><li>✅ Tests</li><li>🎲 Juegos</li><li>⚖️ Legislación</li>
+    </ul>
+  </section>
+
+  <section class="card" id="caja">
+    <form id="f" novalidate>
+      <h2>Recibe tu app por email 💌</h2>
+      <p class="muted">Déjanos tu nombre y tu email y te enviamos el botón de descarga. <b>El tema 1 es gratis y completo.</b></p>
+      <label class="f" for="nombre">Tu nombre</label>
+      <input id="nombre" name="nombre" autocomplete="given-name" placeholder="María" maxlength="60" required>
+      <label class="f" for="email">Tu email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" required>
+      <label class="f" for="app">¿Qué app quieres?</label>
+      <select id="app" name="app" required>
+        <option value="" disabled selected>Elige tu oposición…</option>
+        <option value="infantil">🌸 Mi plaza · Educación Infantil</option>
+        <option value="primaria">💙 Mi plaza · Educación Primaria</option>
+        <option value="ambas">🌈 Las dos</option>
+      </select>
+      <div class="trap" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></div>
+      <label class="ok"><input type="checkbox" id="acepto" required> <span>Acepto la <a href="/privacidad.html" target="_blank">política de privacidad</a> y recibir el email con la app.</span></label>
+      <button id="go" type="submit">Quiero mi app ✨</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+      <div class="precio" aria-label="Precios">
+        <div><b>Gratis</b><small>Tema 1 completo</small></div>
+        <div><b>2,99 €/mes</b><small>o 30 €/año · todos los temas</small></div>
+      </div>
+    </form>
+    <div id="hecho" class="hecho hid">
+      <img src="/fawkis.webp" width="96" height="96" alt="" style="animation:bote 2.6s ease-in-out infinite">
+      <h2>¡Hecho, <span id="hNombre"></span>! 🎉</h2>
+      <p>Te hemos enviado un email con tu enlace de descarga. Si no lo ves en un par de minutos, mira en <b>spam</b> o en <b>promociones</b>.</p>
+      <p class="muted">¿Lo quieres ya? Ábrela aquí:</p>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>«Todo lo puedo en Cristo que me fortalece» (Flp 4,13)</p>
+    <p>La Profe Escarlata · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a></p>
+  </footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const pre=params.get('app'); if(['infantil','primaria','ambas'].includes(pre)) $('app').value=pre;
+const nombres={infantil:'🌸 Abrir Mi plaza · Infantil',primaria:'💙 Abrir Mi plaza · Primaria'};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=$('msg'); msg.className=''; msg.textContent='';
+  const d={nombre:$('nombre').value.trim(),email:$('email').value.trim(),app:$('app').value,acepto:$('acepto').checked,web:$('f').web.value,origen:params.get('utm_source')||'landing'};
+  if(!d.nombre){msg.className='err';msg.textContent='Escribe tu nombre.';$('nombre').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){msg.className='err';msg.textContent='Revisa tu email.';$('email').focus();return}
+  if(!d.app){msg.className='err';msg.textContent='Elige qué app quieres.';$('app').focus();return}
+  if(!d.acepto){msg.className='err';msg.textContent='Marca la casilla de privacidad para poder enviarte el email.';return}
+  $('go').disabled=true; $('go').textContent='Enviando…';
+  try{
+    const r=await fetch('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error||'Algo ha fallado. Inténtalo otra vez.');
+    $('hNombre').textContent=d.nombre;
+    const apps=d.app==='ambas'?['infantil','primaria']:[d.app];
+    $('links').innerHTML=apps.map(a=>`<a class="${a}" href="/${a}/">${nombres[a]}</a>`).join('');
+    $('f').classList.add('hid'); $('hecho').classList.remove('hid');
+    $('caja').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){msg.className='err';msg.textContent=err.message;}
+  finally{$('go').disabled=false;$('go').textContent='Quiero mi app ✨';}
+});
+</script>
+</body>
+</html>
