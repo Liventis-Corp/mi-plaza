@@ -4,6 +4,9 @@
   "functions": {
     "api/contenido.js": {
       "includeFiles": "contenido/**"
+    },
+    "api/casos.js": {
+      "includeFiles": "contenido/**"
     }
   },
   "headers": [
