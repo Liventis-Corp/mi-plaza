@@ -26,9 +26,16 @@ function correo(nombre, lista, base) {
 <h1 style="margin:0;font-size:28px;line-height:1.15"><span style="color:#d9668a">¡Ho</span><span style="color:#e8925f">la</span>, <span style="color:#4f9f78">${esc(nombre)}</span><span style="color:#4f8fc0">!</span></h1>
 <p style="font-size:16px;line-height:1.55;margin:12px 0 4px">Soy Fawkis y te acompaño en tu camino a la plaza. Aquí tienes tu enlace para instalar la app:</p>
 </td></tr>
+<tr><td style="padding:12px 24px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff4d6;border:2px solid #f6d77f;border-radius:16px"><tr><td style="padding:16px 18px;font-size:16px;line-height:1.55;color:#4a3540">
+<p style="margin:0 0 8px;font-size:17px"><b>⚠️ Importante para tenerla como una app</b></p>
+<p style="margin:0 0 8px">Abre el enlace en <b>Safari</b> (iPhone) o en <b>Chrome</b> (Android), <b>no dentro del correo</b>.</p>
+<p style="margin:0">👉 Si al pulsar el botón se abre dentro del correo, <b>mantén pulsado el botón</b> y elige «Abrir en Safari» o «Abrir en el navegador». Después pulsa <b>«Añadir a pantalla de inicio»</b> (los pasos están más abajo).</p>
+</td></tr></table>
+</td></tr>
 <tr><td style="padding:10px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${botones}</table></td></tr>
 <tr><td style="padding:4px 28px 8px;font-size:15px;line-height:1.55">
-<p style="margin:0 0 8px"><b>Cómo instalarla en el móvil:</b></p>
+<p style="margin:0 0 8px"><b>Cómo instalarla en el móvil (desde Safari o Chrome):</b></p>
 <p style="margin:0 0 4px">📱 <b>iPhone (Safari):</b> pulsa Compartir ⬆️ y luego «Añadir a pantalla de inicio».</p>
 <p style="margin:0 0 4px">🤖 <b>Android (Chrome):</b> pulsa los tres puntos ⋮ y luego «Instalar aplicación».</p>
 <p style="margin:10px 0 0">Entra con este mismo email. <b>El tema 1 es gratis y completo</b>: resumen, esquema, tarjetas, tests y juegos.</p>
